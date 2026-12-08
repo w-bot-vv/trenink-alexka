@@ -251,6 +251,12 @@ button.pill:active{background:var(--surface-2)}
 .seg{display:flex;background:var(--surface);border-radius:12px;padding:3px;margin-top:26px;gap:3px}
 .seg button{flex:1;min-height:36px;border-radius:9px;font-size:15px;font-weight:600;color:var(--label-2)}
 .seg button.on{background:#FFFFFF;color:var(--label);box-shadow:0 1px 3px rgba(60,40,10,.18)}
+.segrow{display:flex;gap:8px;margin-top:26px}
+.segrow .seg{flex:1;margin-top:0}
+.segrow .seg button{font-size:14px;padding:0 4px}
+.seg button.on.cbon{background:var(--accent);color:var(--on-accent)}
+.segrow .seg button[data-m="comeback"]{flex:1.5;white-space:nowrap}
+.segrow .seg button.cbon{font-size:13px}
 .cbline{display:flex;align-items:center;gap:6px;margin-top:10px;justify-content:center}
 .cbline i{width:18px;height:5px;border-radius:99px;background:var(--surface-2)}
 .cbline i.done{background:var(--accent)}
@@ -716,12 +722,13 @@ function autoAdjust(feeling, session){
   var stat=session.map(function(e){
     var d=0; (e.sets||[]).forEach(function(x){ d+=Number(x.r)||0; });
     var t=e.target||30;
-    return { i:planIndex(e.name), name:e.name, ratio:t?d/t:0, met:d>=t };
+    return { i:planIndex(e.name), name:e.name, ratio:t?d/t:0, met:d>=t, feel:e.feel||feeling };
   }).filter(function(x){ return x.i>=0 && x.ratio>0 && !(x.name===FPU_NAME && DB.fpu && DB.fpu.max); });
 
+  /* běh si bere vlastní hodnocení, cviky to společné */
   stat.forEach(function(x){
     DB.lvlAge[x.name]=(DB.lvlAge[x.name]||0)+1;
-    DB.credit[x.name]=creditOf(x.name)+gainFor(feeling, x.met, x.ratio);
+    DB.credit[x.name]=creditOf(x.name)+gainFor(PLAN[x.i].own ? x.feel : feeling, x.met, x.ratio);
   });
 
   var out=[];
@@ -733,18 +740,23 @@ function autoAdjust(feeling, session){
   });
   stat=stat.filter(function(x){ return !PLAN[x.i].own; });
 
-  DB.sinceChange=(DB.sinceChange||0)+1;
-  if (DB.sinceChange < CHANGE_COOLDOWN){ DB.feel=feeling; return out; }
+  /* Břicho (dny s během) a Síla mají každé svou frontu: jeden posun za trénink
+     a mezi posuny aspoň 3 tréninky téhož typu. Navzájem se nebrzdí. */
+  var grp=stat.length ? (PLAN[stat[0].i].d||"all") : "all";
+  if (!DB.since || typeof DB.since!=="object") DB.since={};
+  DB.since[grp]=(DB.since[grp]||0)+1;
+  DB.sinceChange=DB.since[grp];
+  if (DB.since[grp] < CHANGE_COOLDOWN){ DB.feel=feeling; return out; }
   var down=stat.filter(function(x){ return creditOf(x.name)<=CREDIT_DOWN_AT && lvl(x.i)>0; })
                .sort(function(a,b){ return creditOf(a.name)-creditOf(b.name); })[0];
-  if (down){ moveLvl(down, -1, out); DB.sinceChange=0; }
+  if (down){ moveLvl(down, -1, out); DB.since[grp]=0; }
   else {
     var up=stat.filter(function(x){
       return lvl(x.i) < PLAN[x.i].lv.length-1 &&
              DB.lvlAge[x.name] >= CREDIT_MIN_SESSIONS &&
              creditOf(x.name) >= threshold(x.i);
     }).sort(function(a,b){ return (creditOf(b.name)-threshold(b.i))-(creditOf(a.name)-threshold(a.i)); })[0];
-    if (up){ moveLvl(up, 1, out); DB.sinceChange=0; }
+    if (up){ moveLvl(up, 1, out); DB.since[grp]=0; }
   }
   DB.feel=feeling;
   return out;
@@ -764,13 +776,15 @@ function runSpeed(){ return Number(DB.runSpeed)>0 ? Number(DB.runSpeed) : 8; }
 /* Odhad, co udělá nejbližší trénink, když půjde "akorát". Pro šipku u dne. */
 function nextHint(){
   if (cbOn()) return 0;
-  if ((DB.sinceChange||0)+1 < CHANGE_COOLDOWN) return 0;
+  var nt=nextType(), wait=(((DB.since||{})[nt])||0)+1 < CHANGE_COOLDOWN;
   for (var i=0;i<PLAN.length;i++){
     var n=PLAN[i].n;
+    if (PLAN[i].d!==nt || (wait && !PLAN[i].own)) continue;
     if (creditOf(n) <= CREDIT_DOWN_AT+2 && lvl(i)>0) return -1;
   }
   for (var j=0;j<PLAN.length;j++){
     var m=PLAN[j].n;
+    if (PLAN[j].d!==nt || (wait && !PLAN[j].own)) continue;
     if (lvl(j) < PLAN[j].lv.length-1 &&
         (DB.lvlAge[m]||0)+1 >= CREDIT_MIN_SESSIONS &&
         creditOf(m)+2 >= threshold(j)) return 1;
@@ -857,9 +871,18 @@ function viewToday(){
     h+='<div class="repcount'+(full?" ok":"")+'"><b class="num">'+doneR+'</b> / '+tgt+' '+unitWord(u)+'</div>';
 
     if (full){
-      h+='<div class="doneban">Hotovo ✓</div>';
+      if (u==="min" && !e.feel){
+        h+='<div class="doneban">Doběhnuto ✓</div>'+
+           '<p style="text-align:center;font-size:16px;font-weight:600;margin:18px 0 10px">Jak šel běh?</p>'+
+           '<div class="quick"><button class="qbtn" data-act="runfeel" data-f="easy">Lehce</button>'+
+           '<button class="qbtn" data-act="runfeel" data-f="mid">Akorát</button>'+
+           '<button class="qbtn" data-act="runfeel" data-f="hard">Těžce</button></div>'+
+           '<button class="btn link" data-act="undo" style="margin-top:6px">Zpět</button>';
+      } else {
+      h+='<div class="doneban">Hotovo ✓'+(u==="min" ? ' · běh '+FEELW[e.feel] : '')+'</div>';
       h+='<div class="quick"><button class="qbtn" data-act="log">Ještě série</button>'+
          '<button class="qbtn" data-act="undo">Zpět</button></div>';
+      }
     } else {
       var stp = u==="s" ? 5 : 1;
       var bl = u==="min" ? nice(rp)+' min'+(kg?'  ·  '+nice(kg)+' km/h':'') : (u==="s" ? rp+' s' : rp+'×')+(kg?'  ·  '+nice(kg)+' kg':'');
@@ -906,38 +929,24 @@ function viewToday(){
        '</div></button>';
   });
   h+='</div>';
-  h+='<div class="seg" role="tablist">'+
-     '<button class="'+(cbOn()?'':'on')+'" data-act="mode" data-m="classic">Classic</button>'+
-     '<button class="'+(cbOn()?'on':'')+'" data-act="mode" data-m="comeback">Comeback</button></div>';
-  if (cbOn()){
-    h+='<div class="cbline">';
-    COMEBACK_STEPS.forEach(function(v,j){
-      h+='<i class="'+(j<DB.comeback.step?'done':j===DB.comeback.step?'now':'')+'"></i>';
-    });
-    h+='<span>trénink '+(DB.comeback.step+1)+' z '+COMEBACK_STEPS.length+' · '+Math.round(cbPct()*100)+' % opakování</span></div>';
-  }
+  var nt=nextType();
+  h+='<div class="segrow">'+
+     '<div class="seg" role="tablist" aria-label="Trénink">'+
+       '<button class="'+(nt==="run"?'on':'')+'" data-act="dtype" data-t="run">Běh</button>'+
+       '<button class="'+(nt==="str"?'on':'')+'" data-act="dtype" data-t="str">Síla</button></div>'+
+     '<div class="seg" role="tablist" aria-label="Režim">'+
+       '<button class="'+(cbOn()?'':'on')+'" data-act="mode" data-m="classic">Classic</button>'+
+       '<button class="'+(cbOn()?'on cbon':'')+'" data-act="mode" data-m="comeback">'+(cbOn()?'Comeback '+Math.round(cbPct()*100)+'\u00a0%':'Comeback')+'</button></div>'+
+     '</div>';
   var doneToday=DB.workouts.some(function(w){ return w.date===today(); });
   var planToday=wdays.some(function(x){ return x.today && x.plan; });
   h+= doneToday
     ? '<div class="donetoday"><span class="tick on">✓</span> Dnes splněno</div>'
     : planToday
-      ? dayPicker()+'<button class="btn" style="margin-top:12px" data-act="start">Začít · '+DAYS[nextType()].name+'</button>'
+      ? '<button class="btn" style="margin-top:30px" data-act="start">Začít</button>'
       : '<div class="dayoff">Day off</div>';
-  if (doneToday || !planToday){
-    var nd=firstPlanDay(); if (nd===today()) nd=stepDay(nd);
-    h+='<p style="text-align:center;font-size:14px;color:var(--label-2);margin:14px 0 0">Příště: <b style="color:var(--label)">'+DAYS[typeForDay(nd)].name+'</b> · '+fmtShort.format(pd(nd))+'</p>';
-  }
   h+='<button class="btn link" data-act="manual">Nahrát manuálně</button>';
   return h;
-}
-
-function dayPicker(){
-  var t=nextType();
-  return '<div class="seg" role="tablist" style="margin-top:22px">'+
-    ['run','str'].map(function(x){
-      return '<button class="'+(t===x?'on':'')+'" data-act="dtype" data-t="'+x+'">'+DAYS[x].name+' · '+estDay(x)+' min</button>';
-    }).join('')+'</div>'+
-    (DB.dayPick ? '<p style="text-align:center;font-size:13px;color:var(--label-3);margin:8px 0 0">Prohozeno. Podle pořadí by dnes byl trénink '+DAYS[naturalType()].name+'.</p>' : '');
 }
 
 function progressExplainer(){
@@ -974,8 +983,10 @@ function progressExplainer(){
       'Shyby jdou od silné gumy přes slabší až bez gumy, kliky od vyšší opory k zemi, plank nejdřív delší výdrží a pak těžší variantou.')+
     item('Dva tréninky, které se střídají',
       '<b>Běh + břicho</b>: 3 min chůze, běh do 18 minut, pak zdvihy nohou, plank a mrtvý brouk. <b>Síla</b>: dřepy, shyby, výpady, kliky a mrtvý tah. '+
-      'Každý se vejde zhruba do 30 minut. Další trénink je vždycky ten druhý než minule, na hlavní stránce ho jde před startem prohodit.')+
+      'Každý se vejde zhruba do 30 minut. Další trénink je vždycky ten druhý než minule, na hlavní stránce ho jde přepínačem Běh / Síla prohodit. '+
+      'Vedle je přepínač Classic / Comeback. Comeback po nemoci platí pro oba tréninky: u cviků krátí opakování, u běhu minuty.')+
     item('Běh na pásu',
+      'Běh se hodnotí zvlášť: hned po doběhnutí se appka zeptá „Jak šel běh?“ a jen podle téhle odpovědi se běh posouvá. Odpověď na konci tréninku platí pro cviky. '+
       'Běh má vlastní žebřík a posouvá se nezávisle na posilování. Na každém kroku stráví aspoň '+CREDIT_MIN_SESSIONS+' běhů a potřebuje 14 bodů, '+
       'při odpovědích „Akorát“ je to posun zhruba jednou za 3–4 týdny. Délka zůstává do 18 minut: nejdřív ubývá chůze, pak se běží 15 a 17 minut v kuse '+
       'a potom se zrychluje. Rychlost pásu si appka pamatuje, na úrovních „celé rychleji“ ji sama zvedne o 0,5 km/h. V Přehledu je u běhu vidět nejvyšší rychlost a o kolik procent roste.')+
@@ -989,7 +1000,8 @@ function progressExplainer(){
     item('Kdy jde cvik nahoru',
       'U posilování musí platit všechno najednou: kredit dosáhl prahu (18 bodů na první úrovni, na každé další o 6 víc), '+
       'na úrovni jsi odcvičila aspoň '+CREDIT_MIN_SESSIONS+' tréninků a od poslední změny uběhly aspoň '+CHANGE_COOLDOWN+' tréninky. '+
-      'Za jeden trénink se posune nejvýš jeden cvik. Když je připraveno víc cviků, jde ten s největší rezervou. Po posunu se kredit vynuluje.')+
+      'Za jeden trénink se posune nejvýš jeden cvik. Břicho (dny s během) a síla mají každé svou frontu, takže se nebrzdí. '+
+      'Když je připraveno víc cviků, jde ten s největší rezervou. Po posunu se kredit vynuluje.')+
     item('Kdy jde cvik dolů',
       'Když kredit spadne na −'+Math.abs(CREDIT_DOWN_AT)+', což jsou zhruba tři slabé tréninky po sobě, cvik se vrátí o úroveň níž. '+
       'Kredit se pak nastaví na polovinu prahu, aby ses k původní úrovni vrátila rychleji.')+
@@ -1110,9 +1122,9 @@ function viewPlan(){
      'Plank se počítá v sekundách, běh v minutách. Další na řadě je <b>'+DAYS[nextType()].name+'</b>.'+
      '</div><div style="font-size:15px;line-height:1.55;margin-top:12px">'+
      'O posun se stará odpověď po tréninku. Každý cvik si sbírá kredit a úroveň se zvedne, teprve když nasbírá dost — a čím výš jsi, tím víc ho potřebuje. '+
-     'Nikdy dřív než po '+CREDIT_MIN_SESSIONS+' trénincích na dané úrovni a nejvýš jeden cvik za trénink. Běh se posouvá zvlášť, svým tempem.</div></div>';
+     'Nikdy dřív než po '+CREDIT_MIN_SESSIONS+' trénincích na dané úrovni a nejvýš jeden cvik za trénink. Běh, břicho a síla se posouvají každé zvlášť.</div></div>';
   if (cbOn()) h+='<div class="card cbcard">Běží <b>Comeback</b>: teď '+Math.round(cbPct()*100)+' % opakování, trénink '+
-     (DB.comeback.step+1)+' z '+COMEBACK_STEPS.length+'. Níž vidíš úrovně Classicu, ke kterým se vracíš. Úrovně se během comebacku nemění.</div>';
+     (DB.comeback.step+1)+' z '+COMEBACK_STEPS.length+'. Níž vidíš plné úrovně, ke kterým se vracíš. Úrovně se během comebacku nemění.</div>';
   ["run","str"].forEach(function(dt){
   h+='<h2>'+DAYS[dt].name+' <span style="font-size:15px;font-weight:400;color:var(--label-2)">· zhruba '+estDay(dt)+' min</span></h2>';
   h+='<div class="list">';
@@ -1661,7 +1673,27 @@ function sheetManual(){
   openSheet(html(), bind);
 }
 
+var FEELW={ easy:"lehce", mid:"akorát", hard:"těžce" };
 function sheetFinish(auto){
+  var runEx=(DB.active.exercises||[]).filter(function(e){ return unitOf(e.name)==="min" && e.sets.length && !e.feel; })[0];
+  if (runEx){
+    openSheet('<h3>Jak šel běh?</h3><p class="hint">Běh se hodnotí zvlášť, posouvá se jen podle téhle odpovědi.</p>'+
+      '<div class="feel">'+
+        '<button class="fbtn" data-rf="easy"><b>Lehce</b><span>zvládla bych víc</span></button>'+
+        '<button class="fbtn" data-rf="mid"><b>Akorát</b><span>dřina, ale doběhla jsem</span></button>'+
+        '<button class="fbtn" data-rf="hard"><b>Těžce</b><span>na hraně</span></button></div>',
+      function(sh){
+        Array.prototype.forEach.call(sh.querySelectorAll("[data-rf]"), function(b){
+          b.addEventListener("click", function(){
+            runEx.feel=b.dataset.rf; saveNow();
+            var other=(DB.active.exercises||[]).some(function(e){ return unitOf(e.name)!=="min" && e.sets.length; });
+            if (other) sheetFinish(auto); else commit(runEx.feel, sh);
+          });
+        });
+      });
+    return;
+  }
+  var ranRun=(DB.active.exercises||[]).filter(function(e){ return unitOf(e.name)==="min" && e.feel; })[0];
   var mins = DB.active.manual ? (DB.active.minutes||DB.settings.targetMinutes)
                              : Math.max(1, Math.round((Date.now()-DB.active.startedAt)/60000));
   var dflt = DB.active.manual ? (DB.active.date||today()) : today();
@@ -1669,6 +1701,7 @@ function sheetFinish(auto){
     ? '<h3 class="bigwin">Trénink hotový 🎉</h3><p class="hint">'+nPl(mins,"minuta","minuty","minut")+' · '+
       allReps()+' opakování. Poslední věc — jak to šlo?</p>'
     : '<h3>Uložit trénink</h3><p class="hint">Ťukni, jak to šlo, a uloží se to.</p>';
+  if (ranRun) head+='<p class="hint" style="margin-top:-10px">Běh: '+FEELW[ranRun.feel]+'. Tohle hodnocení platí pro cviky.</p>';
   openSheet(
     head+
     '<div class="feel">'+
@@ -1710,7 +1743,7 @@ function storeWorkout(feeling, date, minutes, session, extra){
   }
   var w={ id:"w"+Date.now()+Math.floor(Math.random()*1000), date:date, minutes:minutes, feel:feeling,
           chg:(changes[0]?changes[0].dir:0), cb:cbp||undefined,
-          exercises:session.map(function(e){ return { name:e.name, sets:e.sets }; }) };
+          exercises:session.map(function(e){ var o={ name:e.name, sets:e.sets }; if (e.feel) o.feel=e.feel; return o; }) };
   w.type=(DB.active && DB.active.type) || typeOfWorkout(w);
   if (extra) for (var k in extra) w[k]=extra[k];
   DB.workouts.push(w);
@@ -1995,9 +2028,10 @@ document.addEventListener("click", function(ev){
     if (unitOf(e0.name)==="min" && e0.sets[e0.sets.length-1].w>0) DB.runSpeed=e0.sets[e0.sets.length-1].w;
     DB.active.lastAt=Date.now();
     saveNow(); render();
-    if (repsIn(e0) >= (e0.target||30)) queueAdvance();
+    if (repsIn(e0) >= (e0.target||30) && !(unitOf(e0.name)==="min" && !e0.feel)) queueAdvance();
   }
-  else if (a==="undo"){ clearTimeout(advTimer); var e1=cur(); e1.sets.pop(); saveNow(); render(); }
+  else if (a==="undo"){ clearTimeout(advTimer); var e1=cur(); e1.sets.pop(); if (unitOf(e1.name)==="min") e1.feel=null; saveNow(); render(); }
+  else if (a==="runfeel"){ var er=cur(); er.feel=t.dataset.f; saveNow(); render(); queueAdvance(); }
   else if (a==="rep"){
     var e2=cur(), d=parseInt(t.dataset.d,10);
     e2.draft.r=Math.max(1, (parseInt(e2.draft.r,10)||1)+d);

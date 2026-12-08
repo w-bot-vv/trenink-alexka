@@ -1,6 +1,6 @@
 /* Offline cache. Verzi zvyš, když nahraješ novou verzi appky. */
 const PREFIX = "trenink-alexka-";
-const CACHE = PREFIX + "v4";
+const CACHE = PREFIX + "v6";
 const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon-180.png?v=5", "./icon-192.png?v=5", "./icon-512.png?v=5"];
 
 self.addEventListener("install", e => {
