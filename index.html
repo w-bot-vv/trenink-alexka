@@ -253,6 +253,7 @@ button.pill:active{background:var(--surface-2)}
 .seg button.on{background:#FFFFFF;color:var(--label);box-shadow:0 1px 3px rgba(60,40,10,.18)}
 .segrow{display:flex;gap:8px;margin-top:26px}
 .segrow .seg{flex:1;margin-top:0}
+.segrow .seg:first-child{flex:1.3}
 .segrow .seg button{font-size:14px;padding:0 4px}
 .seg button.on.cbon{background:var(--accent);color:var(--on-accent)}
 .segrow .seg button[data-m="comeback"]{flex:1.5;white-space:nowrap}
@@ -593,7 +594,7 @@ var PLAN=[
    {s:3,r:10,w:6,t:"na každou nohu"},{s:2,r:15,w:6,t:"na každou nohu"},
    {s:3,r:10,w:8,t:"na každou nohu"},{s:2,r:15,w:8,t:"na každou nohu"},
    {s:3,r:10,w:10,t:"na každou nohu"}]},
- { n:"Kliky", d:"str", st:1,
+ { n:"Kliky", d:"str", also:["hotel"], ht:"místo lavice postel nebo židle", st:1,
    why:"Váha se tu nepřidává, těžší to dělá nižší opora. Tělo drž rovně jako prkno od hlavy po paty, lokty míří šikmo dozadu.",
    lv:[
    {s:3,r:10,w:0,t:"ruce na stole"},
@@ -623,37 +624,73 @@ var PLAN=[
    {s:3,r:6,w:0,t:"pokrčená kolena"},{s:3,r:8,w:0,t:"pokrčená kolena"},{s:3,r:10,w:0,t:"pokrčená kolena"},{s:2,r:15,w:0,t:"pokrčená kolena"},
    {s:3,r:6,w:0,t:"natažené nohy do vodorovné"},{s:3,r:8,w:0,t:"natažené nohy do vodorovné"},{s:3,r:10,w:0,t:"natažené nohy do vodorovné"},
    {s:3,r:6,w:0,t:"špičky k hrazdě"},{s:3,r:8,w:0,t:"špičky k hrazdě"},{s:3,r:10,w:0,t:"špičky k hrazdě"}]},
- { n:"Plank", d:"run", st:1, u:"s",
+ { n:"Plank", d:"run", also:["hotel"], st:1, u:"s",
    why:"Na loktech, tělo rovné jako prkno, zatni zadek i břicho a dýchej. Přes minutu se nejde, další posun přinese pohyb nebo horší páka.",
    lv:[
    {s:3,r:20,w:0},{s:3,r:30,w:0},{s:3,r:40,w:0},{s:2,r:60,w:0},
    {s:3,r:30,w:0,t:"střídavě zvedej nohu"},{s:3,r:45,w:0,t:"střídavě zvedej nohu"},
    {s:3,r:30,w:0,t:"lokty dál před hlavou"},{s:3,r:45,w:0,t:"lokty dál před hlavou"},
    {s:3,r:30,w:0,t:"boční, na každou stranu"},{s:3,r:45,w:0,t:"boční, na každou stranu"}]},
- { n:"Mrtvý brouk", d:"run", st:0,
+ { n:"Mrtvý brouk", d:"run", also:["hotel"], ht:"místo jednoručky láhev s vodou", st:0,
    why:"Stabilizace na hluboké břišní svaly, které drží páteř. Leh na zádech, ruce ke stropu, pokrčené nohy nahoře. Natahuj protilehlou ruku a nohu, bedra celou dobu přitisknutá k zemi a při natažení vydechni. Počítá se každé natažení. Když se bedra zvednou, zkrať pohyb.",
    lv:[
    {s:3,r:10,w:0,t:"pokrčené nohy"},{s:2,r:15,w:0,t:"pokrčené nohy"},
    {s:3,r:10,w:0,t:"natažená noha"},{s:2,r:15,w:0,t:"natažená noha"},
    {s:3,r:10,w:0,t:"natažená noha, 3 s pomalu"},
    {s:3,r:10,w:2,t:"jednoručka nad hrudí"},{s:2,r:15,w:2,t:"jednoručka nad hrudí"},
-   {s:3,r:10,w:4,t:"jednoručka nad hrudí"},{s:2,r:15,w:4,t:"jednoručka nad hrudí"}]}
+   {s:3,r:10,w:4,t:"jednoručka nad hrudí"},{s:2,r:15,w:4,t:"jednoručka nad hrudí"}]},
+ /* ---- Hotel: na cestách, bez vybavení ---- */
+ { n:"Kardio na místě", d:"hotel", st:1, u:"s",
+   why:"Náhrada běhu. Po každém kole 20 s pauza. Skipping je rychlé střídání kolen na místě, jumping jack jsou poskoky roznožmo s rukama nad hlavu. Když jsou pod tebou sousedé, jde to i bez poskoků: rychlé kroky na místě a výpony. Burpees přijdou až později.",
+   lv:[
+   {s:6,r:30,w:0,t:"skipping a jumping jacky"},{s:8,r:30,w:0,t:"skipping a jumping jacky"},
+   {s:8,r:40,w:0,t:"skipping a jumping jacky"},{s:10,r:40,w:0,t:"skipping a jumping jacky"},
+   {s:8,r:40,w:0,t:"každé třetí kolo burpees"},{s:10,r:40,w:0,t:"každé třetí kolo burpees"},
+   {s:8,r:45,w:0,t:"každé druhé kolo burpees"},{s:10,r:45,w:0,t:"každé druhé kolo burpees"}]},
+ { n:"Dřepy bez vybavení", d:"hotel", st:1,
+   why:"Kolena ve směru špiček, záda rovná, jdi tak hluboko, jak to jde s patami na zemi. Těžší to dělá tempo, výskok a nakonec bulharský dřep se zadní nohou na posteli nebo židli.",
+   lv:[
+   {s:3,r:10,w:0},{s:2,r:15,w:0},{s:3,r:10,w:0,t:"3 s dolů"},{s:3,r:10,w:0,t:"2 s výdrž dole"},
+   {s:3,r:10,w:0,t:"s výskokem"},{s:2,r:15,w:0,t:"s výskokem"},
+   {s:3,r:8,w:0,t:"bulharský, zadní noha na posteli, na každou nohu"},
+   {s:3,r:10,w:0,t:"bulharský, zadní noha na posteli, na každou nohu"},
+   {s:2,r:15,w:0,t:"bulharský, zadní noha na posteli, na každou nohu"}]},
+ { n:"Hýžďový most", d:"hotel", st:1,
+   why:"Leh na zádech, pokrčená kolena, paty blízko zadku. Zvedni boky, nahoře zatni hýždě a záda nepřeprohýbej. Náhrada mrtvého tahu.",
+   lv:[
+   {s:3,r:10,w:0,t:"obě nohy"},{s:2,r:15,w:0,t:"obě nohy"},{s:3,r:10,w:0,t:"obě nohy, 3 s výdrž nahoře"},
+   {s:3,r:8,w:0,t:"na jedné noze, na každou nohu"},{s:3,r:10,w:0,t:"na jedné noze, na každou nohu"},
+   {s:2,r:15,w:0,t:"na jedné noze, na každou nohu"},
+   {s:3,r:10,w:0,t:"ramena na posteli, na každou nohu"},{s:2,r:15,w:0,t:"ramena na posteli, na každou nohu"}]},
+ { n:"Superman", d:"hotel", st:0,
+   why:"Leh na břiše, zvedni ruce, hrudník i nohy kousek nad zem a stáhni lopatky k sobě. Posiluje záda místo shybů, když není hrazda.",
+   lv:[
+   {s:3,r:10,w:0},{s:2,r:15,w:0},{s:3,r:10,w:0,t:"2 s výdrž nahoře"},
+   {s:3,r:10,w:0,t:"plavec, střídavě"},{s:2,r:15,w:0,t:"plavec, střídavě"},
+   {s:3,r:10,w:0,t:"ruce do Y, palce nahoru"},{s:2,r:15,w:0,t:"ruce do Y, palce nahoru"}]}
 ];
 PLAN.forEach(function(p){ p.lv.forEach(function(x){ if (p.u) x.u=p.u; }); });
 function unitOf(name){ var i=planIndex(name); return i>=0 ? (PLAN[i].u||"") : ""; }
 function amt(n,u){ return u==="min" ? nice(n)+" min" : u==="s" ? n+" s" : n+"×"; }
 function unitWord(u){ return u==="min" ? "minut běhu" : u==="s" ? "sekund" : "opakování"; }
 function runMin(x){ return x.s>1 ? x.s*x.r+(x.s-1)*(x.wk||1) : x.r; }   /* chůze jen mezi úseky, bez úvodní chůze */
-var DAYS={ run:{ name:"Běh + břicho", short:"Běh" }, str:{ name:"Síla", short:"Síla" } };
+var DAYS={ run:{ name:"Běh + břicho", short:"Běh" }, str:{ name:"Síla", short:"Síla" },
+  hotel:{ name:"Hotel", short:"Hotel",
+          order:["Kardio na místě","Dřepy bez vybavení","Kliky","Hýžďový most","Superman","Plank","Mrtvý brouk"] } };
+function inDay(p, dt){ return p.d===dt || !!(p.also && p.also.indexOf(dt)>=0); }
+function dayOrder(dt, list, nameOf){
+  var o=DAYS[dt] && DAYS[dt].order; if (!o) return list;
+  return list.slice().sort(function(a,b){ return o.indexOf(nameOf(a))-o.indexOf(nameOf(b)); });
+}
 /* Odhad délky dne v minutách: série ~1,4 min i s pauzou (na každou nohu/stranu dvojnásob),
    výdrže podle času, běh podle žebříku + úvodní chůze. */
 function estDay(dt){
   var m=dt==="str" ? 3 : 0;
   PLAN.forEach(function(p,i){
-    if (p.d!==dt) return;
+    if (!inDay(p,dt)) return;
     var x=p.lv[lvl(i)], two=x.t && /každou/.test(x.t) ? 2 : 1;
     if (p.u==="min") m+=3+runMin(x);
-    else if (p.u==="s") m+=x.s*two*(x.r/60+0.5);
+    else if (p.u==="s") m+=x.s*two*(x.r/60+(dt==="hotel"?0.33:0.5));
     else m+=x.s*two*(x.r>=15?1.4:1.1);
   });
   return Math.round(m);
@@ -661,12 +698,19 @@ function estDay(dt){
 
 /* Střídání dnů: další trénink je opak posledního, dá se ručně prohodit. */
 function typeOfWorkout(w){
-  if (w.type==="run" || w.type==="str") return w.type;
+  if (w.type==="run" || w.type==="str" || w.type==="hotel") return w.type;
   return (w.exercises||[]).some(function(e){ var i=planIndex(e.name); return i>=0 && PLAN[i].d==="run"; }) ? "run" : "str";
 }
-function flipT(t){ return t==="run" ? "str" : "run"; }
-function naturalType(){ var s=sorted(); return s.length ? flipT(typeOfWorkout(s[s.length-1])) : "run"; }
-function nextType(){ return (DB.dayPick==="run" || DB.dayPick==="str") ? DB.dayPick : naturalType(); }
+function flipT(t){ return t==="hotel" ? "hotel" : t==="run" ? "str" : "run"; }
+/* doma se střídá Běh a Síla podle posledního domácího tréninku; hotelové se do pořadí nepočítají */
+function naturalType(){
+  var s=sorted().filter(function(w){ return typeOfWorkout(w)!=="hotel"; });
+  return s.length ? flipT(typeOfWorkout(s[s.length-1])) : "run";
+}
+function nextType(){
+  if (DB.travel) return "hotel";
+  return (DB.dayPick==="run" || DB.dayPick==="str") ? DB.dayPick : naturalType();
+}
 function typeForDay(k){
   var d=firstPlanDay(), t=nextType(), g=0;
   while (d<k && g++<60){ d=stepDay(d); t=flipT(t); }
@@ -718,7 +762,7 @@ function gainFor(feeling, met, ratio){
   return ratio>=0.8 ? 0 : -2;
 }
 
-function autoAdjust(feeling, session){
+function autoAdjust(feeling, session, type){
   var stat=session.map(function(e){
     var d=0; (e.sets||[]).forEach(function(x){ d+=Number(x.r)||0; });
     var t=e.target||30;
@@ -742,7 +786,7 @@ function autoAdjust(feeling, session){
 
   /* Břicho (dny s během) a Síla mají každé svou frontu: jeden posun za trénink
      a mezi posuny aspoň 3 tréninky téhož typu. Navzájem se nebrzdí. */
-  var grp=stat.length ? (PLAN[stat[0].i].d||"all") : "all";
+  var grp=type || (stat.length ? (PLAN[stat[0].i].d||"all") : "all");
   if (!DB.since || typeof DB.since!=="object") DB.since={};
   DB.since[grp]=(DB.since[grp]||0)+1;
   DB.sinceChange=DB.since[grp];
@@ -779,12 +823,12 @@ function nextHint(){
   var nt=nextType(), wait=(((DB.since||{})[nt])||0)+1 < CHANGE_COOLDOWN;
   for (var i=0;i<PLAN.length;i++){
     var n=PLAN[i].n;
-    if (PLAN[i].d!==nt || (wait && !PLAN[i].own)) continue;
+    if (!inDay(PLAN[i],nt) || (wait && !PLAN[i].own)) continue;
     if (creditOf(n) <= CREDIT_DOWN_AT+2 && lvl(i)>0) return -1;
   }
   for (var j=0;j<PLAN.length;j++){
     var m=PLAN[j].n;
-    if (PLAN[j].d!==nt || (wait && !PLAN[j].own)) continue;
+    if (!inDay(PLAN[j],nt) || (wait && !PLAN[j].own)) continue;
     if (lvl(j) < PLAN[j].lv.length-1 &&
         (DB.lvlAge[m]||0)+1 >= CREDIT_MIN_SESSIONS &&
         creditOf(m)+2 >= threshold(j)) return 1;
@@ -933,7 +977,8 @@ function viewToday(){
   h+='<div class="segrow">'+
      '<div class="seg" role="tablist" aria-label="Trénink">'+
        '<button class="'+(nt==="run"?'on':'')+'" data-act="dtype" data-t="run">Běh</button>'+
-       '<button class="'+(nt==="str"?'on':'')+'" data-act="dtype" data-t="str">Síla</button></div>'+
+       '<button class="'+(nt==="str"?'on':'')+'" data-act="dtype" data-t="str">Síla</button>'+
+       '<button class="'+(nt==="hotel"?'on':'')+'" data-act="dtype" data-t="hotel">Hotel</button></div>'+
      '<div class="seg" role="tablist" aria-label="Režim">'+
        '<button class="'+(cbOn()?'':'on')+'" data-act="mode" data-m="classic">Classic</button>'+
        '<button class="'+(cbOn()?'on cbon':'')+'" data-act="mode" data-m="comeback">'+(cbOn()?'Comeback '+Math.round(cbPct()*100)+'\u00a0%':'Comeback')+'</button></div>'+
@@ -985,6 +1030,10 @@ function progressExplainer(){
       '<b>Běh + břicho</b>: 3 min chůze, běh do 18 minut, pak zdvihy nohou, plank a mrtvý brouk. <b>Síla</b>: dřepy, shyby, výpady, kliky a mrtvý tah. '+
       'Každý se vejde zhruba do 30 minut. Další trénink je vždycky ten druhý než minule, na hlavní stránce ho jde přepínačem Běh / Síla prohodit. '+
       'Vedle je přepínač Classic / Comeback. Comeback po nemoci platí pro oba tréninky: u cviků krátí opakování, u běhu minuty.')+
+    item('Hotel (na cestách)',
+      'Když jsi pryč a nemáš nic s sebou, přepni na <b>Hotel</b>. Je to jen s vlastní vahou, zhruba 25 minut: kardio na místě místo běhu, dřepy, kliky '+
+      '(místo lavice postel), hýžďový most, superman na záda místo shybů, plank a mrtvý brouk. Hotel zůstane zapnutý, dokud nepřepneš zpátky na Běh nebo Sílu. '+
+      'Domácí úrovně se mezitím nemění, takže po návratu navážeš tam, kde jsi skončila. Kliky, plank a mrtvý brouk se posouvají i na cestách.')+
     item('Běh na pásu',
       'Běh se hodnotí zvlášť: hned po doběhnutí se appka zeptá „Jak šel běh?“ a jen podle téhle odpovědi se běh posouvá. Odpověď na konci tréninku platí pro cviky. '+
       'Běh má vlastní žebřík a posouvá se nezávisle na posilování. Na každém kroku stráví aspoň '+CREDIT_MIN_SESSIONS+' běhů a potřebuje 14 bodů, '+
@@ -1125,11 +1174,12 @@ function viewPlan(){
      'Nikdy dřív než po '+CREDIT_MIN_SESSIONS+' trénincích na dané úrovni a nejvýš jeden cvik za trénink. Běh, břicho a síla se posouvají každé zvlášť.</div></div>';
   if (cbOn()) h+='<div class="card cbcard">Běží <b>Comeback</b>: teď '+Math.round(cbPct()*100)+' % opakování, trénink '+
      (DB.comeback.step+1)+' z '+COMEBACK_STEPS.length+'. Níž vidíš plné úrovně, ke kterým se vracíš. Úrovně se během comebacku nemění.</div>';
-  ["run","str"].forEach(function(dt){
+  ["run","str","hotel"].forEach(function(dt){
   h+='<h2>'+DAYS[dt].name+' <span style="font-size:15px;font-weight:400;color:var(--label-2)">· zhruba '+estDay(dt)+' min</span></h2>';
   h+='<div class="list">';
-  PLAN.forEach(function(p,i){
-    if (p.d!==dt) return;
+  dayOrder(dt, PLAN.map(function(p,i){ return i; }), function(i){ return PLAN[i].n; }).forEach(function(i){
+    var p=PLAN[i];
+    if (!inDay(p,dt)) return;
     if (p.n===FPU_NAME){
       var f=fpuToday();
       h+='<button class="row" data-act="fpu"><div class="g"><div class="t">'+esc(p.n)+'</div>'+
@@ -1263,7 +1313,7 @@ function cbAfterSave(feeling){
 function buildSession(type){
   type=type||nextType();
   return PLAN.map(function(p,k){
-    if (p.d && p.d!==type) return null;
+    if (p.d && !inDay(p,type)) return null;
     var tag=cbOn() ? cbTag()+" · " : "";
     if (p.n===FPU_NAME){
       var f=fpuToday();
@@ -1281,9 +1331,11 @@ function buildSession(type){
     var lbl=lvLabel({s:x.s, r:r, w:x.w, t:x.t, u:x.u, wk:x.wk});
     var isRun=p.u==="min";
     return { name:p.n, sets:[], target:x.s*r, plan:{s:x.s,r:r,w:x.w,wk:x.wk}, label:lbl, u:p.u||"",
-             hint:tag+(p.pre?p.pre+", pak ":"")+lbl+(isRun?" · tempo "+nice(runSpeed())+" km/h":""),
+             hint:tag+(p.pre?p.pre+", pak ":"")+lbl+(isRun?" · tempo "+nice(runSpeed())+" km/h":"")+(type==="hotel"&&p.ht?" · "+p.ht:""),
              draft:{ w:isRun ? runSpeed() : x.w, r:r } };
-  }).filter(Boolean);
+  }).filter(Boolean).sort(function(a,b){
+    var o=DAYS[type] && DAYS[type].order; return o ? o.indexOf(a.name)-o.indexOf(b.name) : 0;
+  });
 }
 function repsIn(e){ var t=0; (e.sets||[]).forEach(function(x){ t+=Number(x.r)||0; }); return t; }
 function nextReps(e){
@@ -1738,7 +1790,7 @@ function storeWorkout(feeling, date, minutes, session, extra){
   if (cbp){
     cb=cbAfterSave(feeling);
   } else {
-    changes=autoAdjust(feeling, session);
+    changes=autoAdjust(feeling, session, (extra&&extra.type) || (DB.active&&DB.active.type) || null);
     if (DB.fpu && DB.fpu.max && session.some(function(e){ return e.name===FPU_NAME; })) fpuAdvance();
   }
   var w={ id:"w"+Date.now()+Math.floor(Math.random()*1000), date:date, minutes:minutes, feel:feeling,
@@ -2013,7 +2065,8 @@ document.addEventListener("click", function(ev){
   }
   else if (a==="dtype"){
     var tt=t.dataset.t;
-    DB.dayPick = (tt===naturalType()) ? null : tt;
+    if (tt==="hotel"){ DB.travel=true; DB.dayPick=null; }
+    else { DB.travel=false; DB.dayPick = (tt===naturalType()) ? null : tt; }
     save(); render();
   }
   else if (a==="manual") sheetManual();
