@@ -4,30 +4,32 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="apple-mobile-web-app-title" content="Trénink">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="manifest" href="./manifest.webmanifest">
-<link rel="apple-touch-icon" href="./icon-180.png?v=4">
-<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=4">
+<link rel="apple-touch-icon" href="./icon-180.png?v=5">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=5">
 <title>Trénink</title>
 <style>
 :root{
-  --bg:#000;
-  --surface:#1C1C1E;
-  --surface-2:#2C2C2E;
-  --hairline:rgba(84,84,88,.55);
-  --label:#FFFFFF;
-  --label-2:#98989F;
-  --label-3:#5B5B60;
-  --accent:#EBDCC4;
-  --accent-soft:rgba(235,220,196,.16);
-  --good:#30D158;
-  --bad:#FF453A;
+  --bg:#FFFFFF;
+  --surface:#F6F0E7;
+  --surface-2:#EBE0D0;
+  --hairline:rgba(70,50,20,.14);
+  --label:#1E1A15;
+  --label-2:#7A6F61;
+  --label-3:#AFA595;
+  --accent:#CFAE7F;
+  --accent-ink:#8A6635;
+  --accent-soft:rgba(207,174,127,.24);
+  --on-accent:#221A10;
+  --good:#2E9A4A;
+  --bad:#D63A2F;
   --r:18px;
   --tab-h:52px;
-  color-scheme:dark;
+  color-scheme:light;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;background:var(--bg);color:var(--label)}
@@ -39,7 +41,7 @@ body{
 }
 button,input{font-family:inherit;font-size:17px;color:inherit}
 button{background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+:focus-visible{outline:2px solid var(--accent-ink);outline-offset:2px;border-radius:8px}
 
 /* ---------- shell ---------- */
 #app{min-height:100dvh;display:flex;flex-direction:column}
@@ -73,17 +75,17 @@ h2{font-size:20px;font-weight:600;letter-spacing:-.2px;margin:30px 0 12px}
 .ring-mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
 .ring-val{font-size:46px;letter-spacing:-1.5px;line-height:1}
 .ring-cap{font-size:13px;color:var(--label-2);max-width:60%;text-align:center}
-.ring-top{font-size:13px;color:var(--accent);font-weight:600}
+.ring-top{font-size:13px;color:var(--accent-ink);font-weight:600}
 
 /* ---------- buttons ---------- */
 .btn{
   display:flex;align-items:center;justify-content:center;gap:8px;
   width:100%;min-height:52px;border-radius:14px;font-weight:600;font-size:17px;
-  background:var(--accent);color:#000;transition:transform .12s ease,opacity .12s ease;
+  background:var(--accent);color:var(--on-accent);transition:transform .12s ease,opacity .12s ease;
 }
 .btn:active{transform:scale(.975);opacity:.9}
 .btn.sec{background:var(--surface);color:var(--label)}
-.btn.ghost{background:none;color:var(--accent);min-height:44px}
+.btn.ghost{background:none;color:var(--accent-ink);min-height:44px}
 .btn.link{background:none;color:var(--label-2);min-height:42px;font-size:15px;font-weight:400}
 .btn.link:active{color:var(--label)}
 .btn.danger{background:var(--surface);color:var(--bad)}
@@ -108,10 +110,10 @@ button.wd{text-align:center;background:none;padding:0;width:100%}
   font-size:10px;font-style:normal;line-height:1;
   border:2px solid var(--bg);
 }
-.wbadge.up{background:var(--accent);color:#000}
+.wbadge.up{background:var(--accent);color:var(--on-accent)}
 .wbadge.down{background:var(--surface-2);color:var(--label-2)}
-.wc.plan{border-color:var(--accent);color:var(--accent);background:none}
-.wc.done{background:var(--accent);border-color:var(--accent);color:#000;font-weight:700}
+.wc.plan{border-color:var(--accent-ink);color:var(--accent-ink);background:none}
+.wc.done{background:var(--accent);border-color:var(--accent-ink);color:var(--on-accent);font-weight:700}
 
 /* ---------- progress bar ---------- */
 .bar-line{height:8px;border-radius:99px;background:var(--surface-2);overflow:hidden}
@@ -133,7 +135,7 @@ button.wd{text-align:center;background:none;padding:0;width:100%}
 .up{color:var(--good)} .down{color:var(--bad)} .flat{color:var(--label-2)}
 .month-label{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:15px;font-weight:600;color:var(--label);margin:26px 4px 9px}
 .month-label .mcount{font-size:13px;font-weight:400;color:var(--label-2);font-variant-numeric:tabular-nums}
-.month-label .mcount b{color:var(--accent);font-weight:600}
+.month-label .mcount b{color:var(--accent-ink);font-weight:600}
 .hstats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:6px}
 .hstat{background:var(--surface);border-radius:14px;padding:14px}
 .hstat b{display:block;font-size:26px;letter-spacing:-.6px;line-height:1.1;white-space:nowrap}
@@ -161,10 +163,10 @@ button.wd{text-align:center;background:none;padding:0;width:100%}
 .calrow .s{font-size:13px;color:var(--label-2);margin-top:2px}
 .caltime{background:var(--surface-2);border:0;border-radius:10px;padding:8px 10px;color:var(--label);
   font-size:16px;font-variant-numeric:tabular-nums;min-width:92px;text-align:center}
-.caltime:focus{outline:1.5px solid var(--accent)}
+.caltime:focus{outline:1.5px solid var(--accent-ink)}
 a.btn{text-decoration:none}
 .calbox .btn{min-height:50px;font-size:16px}
-.calgo{background:rgba(10,132,255,.2);color:#5EB0FF;box-shadow:inset 0 0 0 1px rgba(10,132,255,.45)}
+.calgo{background:rgba(10,132,255,.1);color:#0A64C8;box-shadow:inset 0 0 0 1px rgba(10,132,255,.45)}
 .calgo:active{background:rgba(10,132,255,.32)}
 .calgo.added{background:rgba(48,209,88,.14);color:var(--good);box-shadow:inset 0 0 0 1px rgba(48,209,88,.35)}
 .calbox{box-shadow:inset 0 0 0 1px rgba(10,132,255,.18)}
@@ -173,7 +175,7 @@ a.btn{text-decoration:none}
 .mchips{display:flex;flex-wrap:wrap;gap:8px}
 .mchip{background:var(--surface);border-radius:99px;padding:10px 14px;font-size:14px;color:var(--label);font-variant-numeric:tabular-nums}
 .mchip.has{color:var(--label-3)}
-.mchip.on{background:var(--accent);color:#000;font-weight:600}
+.mchip.on{background:var(--accent);color:var(--on-accent);font-weight:600}
 .savedok{background:rgba(48,209,88,.13);color:var(--good);border-radius:12px;padding:11px 14px;font-size:14px;margin-bottom:14px}
 .btn[disabled]{opacity:.4;pointer-events:none}
 
@@ -192,24 +194,24 @@ a.btn{text-decoration:none}
   display:inline-flex;align-items:center;gap:6px;background:var(--surface-2);
   border-radius:9px;padding:6px 8px 6px 10px;font-size:14px;font-variant-numeric:tabular-nums;
 }
-.set.best{background:var(--accent-soft);color:var(--accent)}
+.set.best{background:var(--accent-soft);color:var(--accent-ink)}
 .set button{color:var(--label-3);font-size:15px;line-height:1;padding:2px}
 .steppers{display:flex;gap:8px;margin-bottom:9px}
 .step{flex:1;display:flex;align-items:center;background:var(--surface-2);border-radius:12px;overflow:hidden;min-width:0}
-.step button{width:40px;height:44px;font-size:20px;color:var(--accent);flex-shrink:0}
-.step button:active{background:rgba(255,255,255,.06)}
+.step button{width:40px;height:44px;font-size:20px;color:var(--accent-ink);flex-shrink:0}
+.step button:active{background:rgba(0,0,0,.05)}
 .step input{
   flex:1;min-width:0;width:100%;background:none;border:0;text-align:center;
   font-size:16px;font-weight:600;font-variant-numeric:tabular-nums;padding:0;
 }
-.step input:focus{outline:none;color:var(--accent)}
+.step input:focus{outline:none;color:var(--accent-ink)}
 .step .u{font-size:11px;color:var(--label-2);padding-right:9px}
 
 /* ---------- vedený trénink ---------- */
 .ghead{display:flex;align-items:center;gap:8px;margin:4px 0 20px}
 .ghead .mid{flex:1;text-align:center;font-size:13px;color:var(--label-2)}
 .pill{background:var(--surface);border-radius:99px;padding:8px 14px;font-size:14px;color:var(--label-2);font-variant-numeric:tabular-nums;min-width:44px;text-align:center}
-button.pill{font-size:19px;line-height:1;padding:7px 15px;color:var(--accent)}
+button.pill{font-size:19px;line-height:1;padding:7px 15px;color:var(--accent-ink)}
 button.pill:active{background:var(--surface-2)}
 .exname{font-size:32px;line-height:1.12;font-weight:700;letter-spacing:-.6px;margin-bottom:4px}
 .dots{display:flex;flex-wrap:wrap;gap:9px;margin:4px 0 14px}
@@ -219,7 +221,7 @@ button.pill:active{background:var(--surface-2)}
   font-size:14px;color:var(--label-3);font-variant-numeric:tabular-nums;
   transition:background .2s ease,border-color .2s ease,color .2s ease;
 }
-.dot.on{background:var(--accent);border-color:var(--accent);color:#000;font-weight:600}
+.dot.on{background:var(--accent);border-color:var(--accent-ink);color:var(--on-accent);font-weight:600}
 .repcount{font-size:15px;color:var(--label-2);margin-bottom:18px}
 .repcount b{font-size:28px;letter-spacing:-.5px;color:var(--label);margin-right:2px}
 .repcount.ok b{color:var(--good)}
@@ -232,7 +234,7 @@ button.pill:active{background:var(--surface-2)}
 .row.cur{background:var(--surface-2)}
 .tick{
   width:22px;height:22px;border-radius:50%;flex-shrink:0;border:1.5px solid var(--label-3);
-  display:flex;align-items:center;justify-content:center;font-size:12px;color:#000;
+  display:flex;align-items:center;justify-content:center;font-size:12px;color:#FFFFFF;
 }
 .tick.on{background:var(--good);border-color:var(--good)}
 
@@ -240,7 +242,7 @@ button.pill:active{background:var(--surface-2)}
 .clockbox{margin:2px 0 22px}
 .clockrow{display:flex;align-items:baseline;gap:10px}
 .clock{font-size:48px;line-height:1;letter-spacing:-2px;font-weight:600}
-.clock.over{color:var(--accent)}
+.clock.over{color:var(--accent-ink)}
 .clock.small{font-size:34px;letter-spacing:-1px}
 .clocklbl{font-size:14px;color:var(--label-2)}
 .clockbar{height:5px;border-radius:99px;background:var(--surface-2);margin-top:12px;overflow:hidden}
@@ -248,14 +250,14 @@ button.pill:active{background:var(--surface-2)}
 .clockbar i.green{background:var(--good);transition:width .45s cubic-bezier(.22,1,.36,1)}
 .seg{display:flex;background:var(--surface);border-radius:12px;padding:3px;margin-top:26px;gap:3px}
 .seg button{flex:1;min-height:36px;border-radius:9px;font-size:15px;font-weight:600;color:var(--label-2)}
-.seg button.on{background:var(--surface-2);color:var(--label);box-shadow:0 1px 3px rgba(0,0,0,.4)}
+.seg button.on{background:#FFFFFF;color:var(--label);box-shadow:0 1px 3px rgba(60,40,10,.18)}
 .cbline{display:flex;align-items:center;gap:6px;margin-top:10px;justify-content:center}
 .cbline i{width:18px;height:5px;border-radius:99px;background:var(--surface-2)}
 .cbline i.done{background:var(--accent)}
 .cbline i.now{background:var(--accent);opacity:.5}
 .cbline span{font-size:13px;color:var(--label-2);margin-left:6px;font-variant-numeric:tabular-nums}
-.cbcard{margin-bottom:14px;font-size:14px;line-height:1.5;color:var(--label-2);box-shadow:inset 0 0 0 1px rgba(235,220,196,.35)}
-.cbcard b{color:var(--accent)}
+.cbcard{margin-bottom:14px;font-size:14px;line-height:1.5;color:var(--label-2);box-shadow:inset 0 0 0 1.5px var(--accent)}
+.cbcard b{color:var(--accent-ink)}
 .dayoff{
   display:flex;align-items:center;justify-content:center;
   margin-top:30px;min-height:52px;border-radius:14px;
@@ -277,24 +279,24 @@ textarea{
   color:var(--label);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;
   line-height:1.45;resize:none;-webkit-user-select:text;user-select:text;
 }
-textarea:focus{outline:1.5px solid var(--accent)}
+textarea:focus{outline:1.5px solid var(--accent-ink)}
 .bmsg{font-size:13px;color:var(--label-2);margin-top:12px;line-height:1.4}
 .bmsg.good{color:var(--good)} .bmsg.bad{color:var(--bad)}
 
 /* ---------- pocit po tréninku ---------- */
 .feel{display:flex;flex-direction:column;gap:9px}
 .fbtn{background:var(--surface);border-radius:14px;padding:14px 16px;text-align:left;width:100%}
-.fbtn:active{background:var(--accent);color:#000}
+.fbtn:active{background:var(--accent);color:var(--on-accent)}
 .fbtn b{display:block;font-size:17px;font-weight:600}
 .fbtn span{display:block;font-size:13px;color:var(--label-2);margin-top:2px}
 .fbtn:active span{color:rgba(0,0,0,.6)}
 .arrow{width:26px;flex-shrink:0;font-size:17px;font-weight:600;text-align:center}
-.arrow.up{color:var(--accent)} .arrow.down{color:var(--label-2)}
+.arrow.up{color:var(--accent-ink)} .arrow.down{color:var(--label-2)}
 
 /* ---------- chips ---------- */
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .chip{background:var(--surface-2);border-radius:99px;padding:9px 14px;font-size:14px}
-.chip:active{background:var(--accent);color:#000}
+.chip:active{background:var(--accent);color:var(--on-accent)}
 
 /* ---------- tabbar ---------- */
 .notesbtn{
@@ -304,7 +306,7 @@ textarea:focus{outline:1.5px solid var(--accent)}
   display:flex;align-items:center;justify-content:center;
   background:var(--surface);color:var(--label-2);
 }
-.notesbtn:active{background:var(--surface-2);color:var(--accent)}
+.notesbtn:active{background:var(--surface-2);color:var(--accent-ink)}
 .notesbtn svg{width:20px;height:20px}
 .notesbtn i{position:absolute;top:7px;right:7px;width:7px;height:7px;border-radius:50%;background:var(--accent)}
 nav{
@@ -312,20 +314,20 @@ nav{
   height:calc(var(--tab-h) + env(safe-area-inset-bottom));
   padding-bottom:env(safe-area-inset-bottom);
   display:flex;
-  background:rgba(18,18,20,.82);
+  background:rgba(255,255,255,.9);
   backdrop-filter:saturate(180%) blur(22px);-webkit-backdrop-filter:saturate(180%) blur(22px);
   border-top:.5px solid var(--hairline);
 }
 nav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--label-3);font-size:10px;font-weight:500}
-nav button.on{color:var(--accent)}
+nav button.on{color:var(--accent-ink)}
 nav svg{width:24px;height:24px}
 
 /* ---------- sheet ---------- */
 #confetti{position:fixed;inset:0;width:100%;height:100%;z-index:60;pointer-events:none}
-.scrim{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:50;opacity:0;transition:opacity .25s ease;backdrop-filter:blur(2px)}
+.scrim{position:fixed;inset:0;background:rgba(40,30,15,.28);z-index:50;opacity:0;transition:opacity .25s ease;backdrop-filter:blur(2px)}
 .sheet{
   position:fixed;left:0;right:0;bottom:0;z-index:51;
-  background:#161618;border-radius:22px 22px 0 0;
+  background:#FFFFFF;border-radius:22px 22px 0 0;box-shadow:0 -8px 30px rgba(60,40,10,.12);
   padding:10px 20px calc(env(safe-area-inset-bottom) + 22px);
   max-height:88dvh;overflow-y:auto;
   transform:translateY(102%);transition:transform .34s cubic-bezier(.22,1,.36,1);
@@ -382,7 +384,7 @@ nav svg{width:24px;height:24px}
 
 /* ============ storage ============ */
 var KEY = "gymlog-alexka:v2";
-var DB = { v:2, workouts:[], active:null, levels:{}, lvlAge:{}, credit:{}, feel:null, sinceChange:0, backupAt:0, notes:[], fpu:null, cal:{}, settings:{ targetMinutes:30, intervalDays:2, calTime:"17:00" } };
+var DB = { v:2, workouts:[], active:null, levels:{}, lvlAge:{}, credit:{}, feel:null, sinceChange:0, backupAt:0, notes:[], fpu:null, cal:{}, settings:{ targetMinutes:60, intervalDays:2, calTime:"17:00" } };
 var saveTimer = null, booted = false;
 
 var store = {
@@ -426,7 +428,7 @@ function volumeOf(w){
 }
 function repsOf(w){
   var t=0;
-  (w.exercises||[]).forEach(function(e){ (e.sets||[]).forEach(function(s){ t += Number(s.r)||0; }); });
+  (w.exercises||[]).forEach(function(e){ if (unitOf(e.name)) return; (e.sets||[]).forEach(function(s){ t += Number(s.r)||0; }); });
   return t;
 }
 /* Epleyho odhad má smysl jen do ~12 opakování; nad tím ho nepočítáme. */
@@ -533,9 +535,13 @@ function lastSetOf(name){
 }
 
 /* ============ plán a progrese ============ */
-/* Plán pro Alexku: celotělový trénink v posilovně pro začátek.
-   Žebřík se zátěží: na každé váze nejdřív 3×10, pak 2×15 (méně sérií = těžší),
-   teprve potom další váha. Na první váze je navíc krok s pomalým spouštěním. */
+/* Plán pro Alexku: celotělová domácí posilka (kettlebell 12 kg, jednoručky,
+   hrazda, gumy na shyby, lavice) + běh na pásu.
+   Posilování drží kolem 30 opakování a těžší to dělá pořadí: méně sérií,
+   pomalejší tempo, horší páka, až nakonec váha.
+   Pole:  st = startovní úroveň (níž jsou lehčí kroky pro horší dny),
+          u  = jednotka ("min" běh, "s" výdrž), jinak opakování,
+          own = vlastní kolej progrese (běh), pre = co předchází (rozchození). */
 function wLadder(from, to, step){
   var o=[], first=true;
   for (var w=from; w<=to+0.0001; w+=step){
@@ -547,30 +553,83 @@ function wLadder(from, to, step){
   return o;
 }
 var PLAN=[
- { n:"Dřep s jednoručkou", why:"Jednoručku drž svisle u hrudi, kolena jdou ve směru špiček. Jdi tak hluboko, jak udržíš rovná záda a paty na zemi. Jednoručky přidávají po 2 kg.", lv:wLadder(8, 20, 2) },
- { n:"Stahování kladky k hrudi", why:"Tyč stahuj k hornímu okraji hrudníku, lokty míří dolů a lopatky stáhni k sobě. Nezakláněj se, aby to netáhla záda.", lv:wLadder(20, 40, 5) },
- { n:"Hip thrust s osou", why:"Lopatky opřené o lavici, osa přes boky s podložkou. Nahoře na vteřinu zatni hýždě a nepřeprohýbej bedra. Začíná se s prázdnou osou, pak po 5 kg.", lv:wLadder(20, 50, 5) },
- { n:"Kliky", why:"Váha se tu nepřidává, těžší to dělá nižší opora. Tělo drž rovně jako prkno od hlavy po paty.", lv:[
-   {s:3,r:10,w:0,t:"ruce na lavici"},{s:2,r:15,w:0,t:"ruce na lavici"},
-   {s:3,r:10,w:0,t:"ruce na lavici, 3 s dolů"},
-   {s:3,r:10,w:0,t:"ruce na nízké opoře (step)"},{s:2,r:15,w:0,t:"ruce na nízké opoře (step)"},
+ { n:"Dřepy", st:2,
+   why:"Kettlebell drž u hrudi, nebo se postav široko do sumo postoje s kettlebellem mezi nohama. Klidně střídej podle chuti. Kolena jdou ve směru špiček, záda zůstávají rovná. Výskoky přijdou, až bude dřep jistý. Dopadej měkce přes špičky. Pak kettlebell vystřídá těžší jednoručka.",
+   lv:[
+   {s:3,r:10,w:0,t:"bez zátěže"},{s:2,r:15,w:0,t:"bez zátěže"},
+   {s:3,r:10,w:12},{s:2,r:15,w:12},
+   {s:3,r:10,w:12,t:"3 s dolů"},{s:3,r:10,w:12,t:"2 s výdrž dole"},{s:2,r:15,w:12,t:"2 s výdrž dole"},
+   {s:3,r:10,w:0,t:"s výskokem"},{s:2,r:15,w:0,t:"s výskokem"},
+   {s:3,r:10,w:16,t:"jednoručka"},{s:2,r:15,w:16,t:"jednoručka"},
+   {s:3,r:10,w:20,t:"jednoručka"},{s:2,r:15,w:20,t:"jednoručka"}]},
+ { n:"Shyby", st:0,
+   why:"Guma se zahákne za hrazdu a šlápneš do ní. Čím silnější guma, tím víc pomáhá. Začíná se se silnou gumou a gumy se postupně zeslabují, až zmizí. Shyb je celý: z propnutých rukou až bradou nad hrazdu, dolů pomalu.",
+   lv:[
+   {s:4,r:6,w:0,t:"silná guma"},{s:3,r:8,w:0,t:"silná guma"},{s:3,r:10,w:0,t:"silná guma"},
+   {s:4,r:6,w:0,t:"střední guma"},{s:3,r:8,w:0,t:"střední guma"},{s:3,r:10,w:0,t:"střední guma"},
+   {s:4,r:6,w:0,t:"slabá guma"},{s:3,r:8,w:0,t:"slabá guma"},{s:3,r:10,w:0,t:"slabá guma"},
+   {s:5,r:2,w:0,t:"bez gumy, 3 s dolů"},{s:5,r:3,w:0,t:"bez gumy"},{s:5,r:4,w:0,t:"bez gumy"},
+   {s:4,r:6,w:0,t:"bez gumy"},{s:3,r:8,w:0,t:"bez gumy"},{s:3,r:10,w:0,t:"bez gumy"}]},
+ { n:"Výpady", st:1,
+   why:"Výpad vzad: krok dozadu, zadní koleno skoro k zemi, přední koleno nad kotníkem. Počítají se opakování na jednu nohu. Jednoručky drž podél těla, váha je na jednu ruku. Výpady s výskokem se střídají ve vzduchu a počítá se každý skok.",
+   lv:[
+   {s:3,r:8,w:0,t:"na každou nohu"},{s:3,r:10,w:0,t:"na každou nohu"},{s:2,r:15,w:0,t:"na každou nohu"},
+   {s:3,r:10,w:4,t:"na každou nohu"},{s:2,r:15,w:4,t:"na každou nohu"},
+   {s:3,r:10,w:0,t:"s výskokem, střídavě"},{s:2,r:15,w:0,t:"s výskokem, střídavě"},
+   {s:3,r:10,w:6,t:"na každou nohu"},{s:2,r:15,w:6,t:"na každou nohu"},
+   {s:3,r:10,w:8,t:"na každou nohu"},{s:2,r:15,w:8,t:"na každou nohu"},
+   {s:3,r:10,w:10,t:"na každou nohu"}]},
+ { n:"Kliky", st:1,
+   why:"Váha se tu nepřidává, těžší to dělá nižší opora. Tělo drž rovně jako prkno od hlavy po paty, lokty míří šikmo dozadu.",
+   lv:[
+   {s:3,r:10,w:0,t:"ruce na stole"},
+   {s:3,r:10,w:0,t:"ruce na lavici"},{s:2,r:15,w:0,t:"ruce na lavici"},{s:3,r:10,w:0,t:"ruce na lavici, 3 s dolů"},
+   {s:3,r:10,w:0,t:"ruce na schodu"},{s:2,r:15,w:0,t:"ruce na schodu"},
    {s:4,r:8,w:0,t:"klasické na zemi"},{s:3,r:10,w:0,t:"klasické na zemi"},{s:2,r:15,w:0,t:"klasické na zemi"},
-   {s:3,r:10,w:0,t:"klasické, 3 s dolů"},
-   {s:3,r:10,w:0,t:"nohy na lavici"},{s:2,r:15,w:0,t:"nohy na lavici"}]},
- { n:"Rumunský mrtvý tah s osou", why:"Kolena jen lehce pokrčená, osa klouže po stehnech a zadek jde dozadu. Záda celou dobu rovná. Ucítíš to v zadní straně stehen.", lv:wLadder(20, 40, 5) },
- { n:"Přítahy na kladce vsedě", why:"Hrudník nahoru, madlo přitáhni k břichu a lopatky stáhni dozadu. Trup se nekýve.", lv:wLadder(20, 40, 5) },
- { n:"Tlaky jednoruček nad hlavu", why:"Vsedě s opřenými zády. Váha je na jednu ruku, jednoručky přidávají po 2 kg.", lv:wLadder(4, 10, 2) },
- { n:"Mrtvý brouk", why:"Bedra celou dobu přitisknutá k zemi, střídej strany. Počítá se každé natažení. Těžší to dělá páka, jednoručka přijde až na konci.", lv:[
+   {s:3,r:10,w:0,t:"klasické, 3 s dolů"},{s:3,r:10,w:0,t:"nohy na lavici"}]},
+ { n:"Rumunský mrtvý tah", st:0,
+   why:"Jednoručky podél stehen, kolena jen lehce pokrčená, zadek jde dozadu a záda zůstávají rovná. Ucítíš to v zadní straně stehen a v hýždích. Váha je na jednu ruku.",
+   lv:wLadder(6, 16, 2) },
+ { n:"Zdvihy nohou na hrazdě", st:0,
+   why:"Vis na hrazdě, nehoupej se a nohy zvedej silou břicha, ne švihem. Dolů pomalu. Když vypoví úchop dřív než břicho, pomůžou trhačky nebo háky.",
+   lv:[
+   {s:3,r:6,w:0,t:"pokrčená kolena"},{s:3,r:8,w:0,t:"pokrčená kolena"},{s:3,r:10,w:0,t:"pokrčená kolena"},{s:2,r:15,w:0,t:"pokrčená kolena"},
+   {s:3,r:6,w:0,t:"natažené nohy do vodorovné"},{s:3,r:8,w:0,t:"natažené nohy do vodorovné"},{s:3,r:10,w:0,t:"natažené nohy do vodorovné"},
+   {s:3,r:6,w:0,t:"špičky k hrazdě"},{s:3,r:8,w:0,t:"špičky k hrazdě"},{s:3,r:10,w:0,t:"špičky k hrazdě"}]},
+ { n:"Plank", st:1, u:"s",
+   why:"Na loktech, tělo rovné jako prkno, zatni zadek i břicho a dýchej. Přes minutu se nejde, další posun přinese pohyb nebo horší páka.",
+   lv:[
+   {s:3,r:20,w:0},{s:3,r:30,w:0},{s:3,r:40,w:0},{s:2,r:60,w:0},
+   {s:3,r:30,w:0,t:"střídavě zvedej nohu"},{s:3,r:45,w:0,t:"střídavě zvedej nohu"},
+   {s:3,r:30,w:0,t:"lokty dál před hlavou"},{s:3,r:45,w:0,t:"lokty dál před hlavou"},
+   {s:3,r:30,w:0,t:"boční, na každou stranu"},{s:3,r:45,w:0,t:"boční, na každou stranu"}]},
+ { n:"Mrtvý brouk", st:0,
+   why:"Stabilizace na hluboké břišní svaly, které drží páteř. Leh na zádech, ruce ke stropu, pokrčené nohy nahoře. Natahuj protilehlou ruku a nohu, bedra celou dobu přitisknutá k zemi a při natažení vydechni. Počítá se každé natažení. Když se bedra zvednou, zkrať pohyb.",
+   lv:[
    {s:3,r:10,w:0,t:"pokrčené nohy"},{s:2,r:15,w:0,t:"pokrčené nohy"},
    {s:3,r:10,w:0,t:"natažená noha"},{s:2,r:15,w:0,t:"natažená noha"},
    {s:3,r:10,w:0,t:"natažená noha, 3 s pomalu"},
    {s:3,r:10,w:2,t:"jednoručka nad hrudí"},{s:2,r:15,w:2,t:"jednoručka nad hrudí"},
-   {s:3,r:10,w:4,t:"jednoručka nad hrudí"},{s:2,r:15,w:4,t:"jednoručka nad hrudí"}]}
+   {s:3,r:10,w:4,t:"jednoručka nad hrudí"},{s:2,r:15,w:4,t:"jednoručka nad hrudí"}]},
+ { n:"Běh na pásu", st:1, u:"min", own:true, pre:"5 min rozchození",
+   why:"Nejdřív 5 minut rychlou chůzí. Tempo běhu drž takové, abys zvládla mluvit v krátkých větách. Běh se posouvá vlastním tempem, nezávisle na posilování: nejdřív se prodlužují úseky běhu, pak se běží v kuse a nakonec přibudou svižnější části. Rychlost na pásu zvyšuj, až když je běh v kuse pohodlný.",
+   lv:[
+   {s:4,r:3,w:0,wk:2},{s:4,r:4,w:0,wk:1},{s:4,r:5,w:0,wk:1},
+   {s:3,r:7,w:0,wk:1},{s:3,r:8,w:0,wk:1},{s:2,r:12,w:0,wk:1},
+   {s:1,r:20,w:0},{s:1,r:25,w:0},{s:1,r:30,w:0},
+   {s:1,r:30,w:0,t:"posledních 5 min svižněji"},
+   {s:1,r:30,w:0,t:"5× 4 min pohodově + 2 min svižně"},
+   {s:1,r:30,w:0,t:"posledních 10 min svižněji"}]}
 ];
+PLAN.forEach(function(p){ p.lv.forEach(function(x){ if (p.u) x.u=p.u; }); });
+function unitOf(name){ var i=planIndex(name); return i>=0 ? (PLAN[i].u||"") : ""; }
+function amt(n,u){ return u==="min" ? nice(n)+" min" : u==="s" ? n+" s" : n+"×"; }
+function unitWord(u){ return u==="min" ? "minut běhu" : u==="s" ? "sekund" : "opakování"; }
+function runMin(x){ return x.s>1 ? x.s*(x.r+(x.wk||1)) : x.r; }   /* bez 5 min rozchození */
 /* Fighter Pull-Up Program (Pavel Tsatsouline, podle kb5.cz).
    5 sérií, klesající žebřík. Každý další tréninkový den se odspodu "dorovnává"
    o jeden krok. Po pátém dni se základ zvedne o krok a jede se dál. */
-var FPU_NAME="Shyby";
+var FPU_NAME=null;   /* Fighter Pull-Up se u Alexky nepoužívá, shyby jedou žebřík s gumami */
 function fpuStep(max){ return max<=10 ? 1 : (max<=20 ? 2 : 4); }
 function fpuStart(max){ return max<=10 ? max : Math.round(max*0.8); }
 function fpuLadder(start, step, day){
@@ -604,7 +663,8 @@ function planIndex(name){ for (var i=0;i<PLAN.length;i++) if (PLAN[i].n===name) 
 var CREDIT_MIN_SESSIONS = 5;      /* nejdřív po 5 trénincích na dané úrovni */
 var CREDIT_DOWN_AT      = -6;     /* tři špatné tréninky v řadě = o úroveň zpět */
 var CHANGE_COOLDOWN     = 3;      /* mezi dvěma změnami aspoň 3 tréninky */
-function threshold(i){ return 18 + 6*lvl(i); }
+/* práh roste s každou úrovní nad startovní (st), běh má práh pevný */
+function threshold(i){ return PLAN[i].own ? 18 : 18 + 6*Math.max(0, lvl(i)-(PLAN[i].st||0)); }
 function creditOf(n){ return DB.credit[n]||0; }
 function gainFor(feeling, met, ratio){
   if (met) return feeling==="easy" ? 3 : feeling==="mid" ? 2 : 1;
@@ -624,32 +684,35 @@ function autoAdjust(feeling, session){
   });
 
   var out=[];
+  /* Běh má vlastní kolej: posouvá se sám za sebe, nečeká ve frontě za posilováním. */
+  stat.filter(function(x){ return PLAN[x.i].own; }).forEach(function(x){
+    if (creditOf(x.name)<=CREDIT_DOWN_AT && lvl(x.i)>0) moveLvl(x, -1, out);
+    else if (lvl(x.i) < PLAN[x.i].lv.length-1 && DB.lvlAge[x.name] >= CREDIT_MIN_SESSIONS &&
+             creditOf(x.name) >= threshold(x.i)) moveLvl(x, 1, out);
+  });
+  stat=stat.filter(function(x){ return !PLAN[x.i].own; });
+
   DB.sinceChange=(DB.sinceChange||0)+1;
   if (DB.sinceChange < CHANGE_COOLDOWN){ DB.feel=feeling; return out; }
   var down=stat.filter(function(x){ return creditOf(x.name)<=CREDIT_DOWN_AT && lvl(x.i)>0; })
                .sort(function(a,b){ return creditOf(a.name)-creditOf(b.name); })[0];
-  if (down){
-    DB.levels[down.name]=lvl(down.i)-1;
-    DB.lvlAge[down.name]=0;
-    DB.credit[down.name]=Math.round(threshold(down.i)/2);
-    DB.sinceChange=0;
-    out.push({ name:down.name, dir:-1, to:lvLabel(PLAN[down.i].lv[lvl(down.i)]) });
-  } else {
+  if (down){ moveLvl(down, -1, out); DB.sinceChange=0; }
+  else {
     var up=stat.filter(function(x){
       return lvl(x.i) < PLAN[x.i].lv.length-1 &&
              DB.lvlAge[x.name] >= CREDIT_MIN_SESSIONS &&
              creditOf(x.name) >= threshold(x.i);
     }).sort(function(a,b){ return (creditOf(b.name)-threshold(b.i))-(creditOf(a.name)-threshold(a.i)); })[0];
-    if (up){
-      DB.levels[up.name]=lvl(up.i)+1;
-      DB.lvlAge[up.name]=0;
-      DB.credit[up.name]=0;
-      DB.sinceChange=0;
-      out.push({ name:up.name, dir:1, to:lvLabel(PLAN[up.i].lv[lvl(up.i)]) });
-    }
+    if (up){ moveLvl(up, 1, out); DB.sinceChange=0; }
   }
   DB.feel=feeling;
   return out;
+}
+function moveLvl(x, dir, out){
+  DB.levels[x.name]=lvl(x.i)+dir;
+  DB.lvlAge[x.name]=0;
+  DB.credit[x.name]= dir<0 ? Math.round(threshold(x.i)/2) : 0;
+  out.push({ name:x.name, dir:dir, to:lvLabel(PLAN[x.i].lv[lvl(x.i)]) });
 }
 
 /* Odhad, co udělá nejbližší trénink, když půjde "akorát". Pro šipku u dne. */
@@ -669,8 +732,12 @@ function nextHint(){
   return 0;
 }
 
-function lvl(i){ var v=DB.levels[PLAN[i].n]; return Math.max(0, Math.min(PLAN[i].lv.length-1, v==null?0:v)); }
-function lvLabel(x){ return x.s+"×"+x.r+(x.w?" · "+nice(x.w)+" kg":"")+(x.t?" · "+x.t:""); }
+function lvl(i){ var v=DB.levels[PLAN[i].n]; return Math.max(0, Math.min(PLAN[i].lv.length-1, v==null?(PLAN[i].st||0):v)); }
+function lvLabel(x){
+  if (x.u==="min") return (x.s>1 ? x.s+"× ("+nice(x.r)+" min běh + "+nice(x.wk||1)+" min chůze)" : nice(x.r)+" min běh v kuse")+(x.t?" · "+x.t:"");
+  if (x.u==="s") return x.s+"× "+x.r+" s"+(x.w?" · "+nice(x.w)+" kg":"")+(x.t?" · "+x.t:"");
+  return x.s+"×"+x.r+(x.w?" · "+nice(x.w)+" kg":"")+(x.t?" · "+x.t:"");
+}
 
 /* ============ svg helpers ============ */
 function smooth(pts){
@@ -711,7 +778,7 @@ function viewToday(){
     var doneR=repsIn(e), tgt=e.target||30, full=doneR>=tgt;
     var slots=Math.max(e.ladder ? e.ladder.length : (e.plan?e.plan.s:3), e.sets.length);
     var kg=Number(String(e.draft.w).replace(",","."))||0;
-    var rp=nextReps(e);
+    var rp=nextReps(e), u=e.u||unitOf(e.name);
     var tgtMin=DB.settings.targetMinutes, pctT=Math.min(mins/tgtMin,1);
     var doneEx=exs.filter(function(x){ return repsIn(x)>=(x.target||30); }).length;
 
@@ -741,21 +808,23 @@ function viewToday(){
       h+='<div class="dot'+(st?" on":"")+'">'+(st ? st.r : (want||""))+'</div>';
     }
     h+='</div>';
-    h+='<div class="repcount'+(full?" ok":"")+'"><b class="num">'+doneR+'</b> / '+tgt+' opakování</div>';
+    h+='<div class="repcount'+(full?" ok":"")+'"><b class="num">'+doneR+'</b> / '+tgt+' '+unitWord(u)+'</div>';
 
     if (full){
       h+='<div class="doneban">Hotovo ✓</div>';
       h+='<div class="quick"><button class="qbtn" data-act="log">Ještě série</button>'+
          '<button class="qbtn" data-act="undo">Zpět</button></div>';
     } else {
-      h+='<button class="btn big" data-act="log">'+rp+'×'+(kg?'  ·  '+nice(kg)+' kg':'')+'</button>';
+      var stp = u==="s" ? 5 : 1;
+      var bl = u==="min" ? 'Doběhnuto · '+nice(rp)+' min' : u==="s" ? rp+' s' : rp+'×';
+      h+='<button class="btn big" data-act="log">'+bl+(kg?'  ·  '+nice(kg)+' kg':'')+'</button>';
       h+='<div class="quick">'+
-         '<button class="qbtn" data-act="rep" data-d="-1">− opak.</button>'+
-         '<button class="qbtn" data-act="rep" data-d="1">+ opak.</button>'+
+         '<button class="qbtn" data-act="rep" data-d="-'+stp+'">− '+(u==="min"?"1 min":u==="s"?"5 s":"opak.")+'</button>'+
+         '<button class="qbtn" data-act="rep" data-d="'+stp+'">+ '+(u==="min"?"1 min":u==="s"?"5 s":"opak.")+'</button>'+
          (e.sets.length?'<button class="qbtn" data-act="undo">Zpět</button>':'')+
          '</div>';
-      if (kg) h+='<div class="quick"><button class="qbtn sm2" data-act="kg" data-d="-2.5">− 2,5 kg</button>'+
-                 '<button class="qbtn sm2" data-act="kg" data-d="2.5">+ 2,5 kg</button></div>';
+      if (kg) h+='<div class="quick"><button class="qbtn sm2" data-act="kg" data-d="-2">− 2 kg</button>'+
+                 '<button class="qbtn sm2" data-act="kg" data-d="2">+ 2 kg</button></div>';
     }
 
     h+='<div class="strip"><div class="list">';
@@ -840,8 +909,12 @@ function progressExplainer(){
   h+='<div class="card xcard">'+
     item('Žebřík úrovní',
       'Každý cvik má žebřík. Opakování drží kolem 30 a těžší to dělá tohle pořadí: méně sérií, pomalejší tempo, horší páka a až nakonec váha. '+
-      'Váhu přidávám po malých skocích: jednoručky po 2 kg, osa a kladky po 5 kg. '+
-      'Kliky jsou jen s vlastní vahou a těžší je dělá nižší opora. Mrtvý brouk dostane jednoručku až na konci žebříku.')+
+      'Zátěž přidávám po malých skocích: jednoručky po 2 kg, kettlebell zůstává na 12 kg a později ho vystřídá těžší jednoručka. '+
+      'Shyby jdou od silné gumy přes slabší až bez gumy, kliky od vyšší opory k zemi, plank nejdřív delší výdrží a pak těžší variantou.')+
+    item('Běh na pásu',
+      'Běh má vlastní žebřík a posouvá se nezávisle na posilování, nečeká tedy ve frontě. Práh je pořád 18 bodů a na každém kroku stráví '+
+      'aspoň '+CREDIT_MIN_SESSIONS+' tréninků. Při odpovědích „Akorát“ to znamená posun zhruba jednou za 3–4 týdny: nejdřív delší úseky běhu, '+
+      'pak 20, 25 a 30 minut v kuse a nakonec svižnější části. Když se běh třikrát po sobě nepodaří doběhnout, vrátí se o krok zpět.')+
     item('Kredit po tréninku',
       'Po každém tréninku si každý cvik připíše body podle tvé odpovědi:'+
       '<table class="xtab"><tr><td>Splněný cíl, <b>Lehké</b></td><td>+3</td></tr>'+
@@ -850,7 +923,7 @@ function progressExplainer(){
       '<tr><td>Nesplněno, ale aspoň 80 %</td><td>0</td></tr>'+
       '<tr><td>Méně než 80 % cíle</td><td>−2</td></tr></table>')+
     item('Kdy jde cvik nahoru',
-      'Musí platit všechno najednou: kredit dosáhl prahu (18 bodů na první úrovni, na každé další o 6 víc), '+
+      'U posilování musí platit všechno najednou: kredit dosáhl prahu (18 bodů na první úrovni, na každé další o 6 víc), '+
       'na úrovni jsi odcvičila aspoň '+CREDIT_MIN_SESSIONS+' tréninků a od poslední změny uběhly aspoň '+CHANGE_COOLDOWN+' tréninky. '+
       'Za jeden trénink se posune nejvýš jeden cvik. Když je připraveno víc cviků, jde ten s největší rezervou. Po posunu se kredit vynuluje.')+
     item('Kdy jde cvik dolů',
@@ -912,8 +985,8 @@ function viewStats(){
     '<stop offset="0" stop-color="var(--accent)" stop-opacity=".34"/><stop offset="1" stop-color="var(--accent)" stop-opacity="0"/></linearGradient></defs>'+
     '<line x1="'+PL+'" y1="'+y(tgt).toFixed(1)+'" x2="'+(W-PR)+'" y2="'+y(tgt).toFixed(1)+'" stroke="var(--label-3)" stroke-width="1" stroke-dasharray="3 4"/>'+
     '<path d="'+area+'" fill="url(#fg)"/>'+
-    '<path d="'+line+'" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>'+
-    pts.map(function(p,i){ return i===pts.length-1 ? '<circle cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="4" fill="var(--accent)"/>' : ""; }).join("")+
+    '<path d="'+line+'" fill="none" stroke="var(--accent-ink)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>'+
+    pts.map(function(p,i){ return i===pts.length-1 ? '<circle cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="4" fill="var(--accent-ink)"/>' : ""; }).join("")+
     '</svg>'+
     '<div style="display:flex;justify-content:space-between;font-size:11px;color:var(--label-3);margin-top:4px">'+
     '<span>'+fmtShort.format(pd(ws[0].start))+'</span><span>tento týden</span></div>'+
@@ -937,11 +1010,11 @@ function viewStats(){
       '<div style="font-size:13px;color:var(--label-2);margin:-4px 0 12px">průměr posledních '+nPl(N,"tréninku","tréninků","tréninků")+' oproti prvním '+N+' v grafu</div>'+
       '<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Odtrénovaný objem v posledních '+vs.length+' trénincích">'+
       '<defs><linearGradient id="vg" x1="0" y1="0" x2="0" y2="1">'+
-      '<stop offset="0" stop-color="#EBDCC4" stop-opacity=".3"/><stop offset="1" stop-color="#EBDCC4" stop-opacity="0"/></linearGradient></defs>'+
+      '<stop offset="0" stop-color="var(--accent)" stop-opacity=".3"/><stop offset="1" stop-color="var(--accent)" stop-opacity="0"/></linearGradient></defs>'+
       '<path d="'+vl+' L'+vp[vp.length-1].x+','+(H-PB)+' L'+vp[0].x+','+(H-PB)+' Z" fill="url(#vg)"/>'+
-      '<path d="'+vl+'" fill="none" stroke="#EBDCC4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>'+
-      '<circle cx="'+vp[vp.length-1].x.toFixed(1)+'" cy="'+vp[vp.length-1].y.toFixed(1)+'" r="4" fill="#EBDCC4"/>'+
-      '</svg><div class="legend"><span><i style="background:#EBDCC4"></i>odtrénovaný objem (kg × opakování)</span></div></div>';
+      '<path d="'+vl+'" fill="none" stroke="var(--accent-ink)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>'+
+      '<circle cx="'+vp[vp.length-1].x.toFixed(1)+'" cy="'+vp[vp.length-1].y.toFixed(1)+'" r="4" fill="var(--accent-ink)"/>'+
+      '</svg><div class="legend"><span><i style="background:var(--accent-ink)"></i>odtrénovaný objem (kg × opakování)</span></div></div>';
   }
 
   /* per exercise */
@@ -952,7 +1025,7 @@ function viewStats(){
       var cls=e.delta>1.5?"up":e.delta<-1.5?"down":"flat";
       var d = e.count<2 ? '<span class="delta flat">1. zápis</span>'
             : e.rated<2 ? '<span class="delta flat">'+(function(lp){
-                return lp.vol>0 ? fmtKgShort(lp.vol) : (lp.reps||0)+' opak.';
+                return lp.vol>0 ? fmtKgShort(lp.vol) : unitOf(e.name) ? amt(lp.reps||0, unitOf(e.name)) : (lp.reps||0)+' opak.';
               })(e.points[e.points.length-1])+'</span>'
             : '<span class="delta '+cls+'">'+(e.delta>0?"+":"")+Math.round(e.delta)+' %</span>';
       h+='<div class="row"><div class="g"><div class="t">'+esc(e.name)+'</div>'+
@@ -967,12 +1040,14 @@ function viewStats(){
 function viewPlan(){
   var OFF=["v neděli","v pondělí","v úterý","ve středu","ve čtvrtek","v pátek","v sobotu"];
   var off=skipDays().map(function(d){ return OFF[d]; }).join(" a ");
-  var h='<h1>Plán</h1><p class="sub">'+PLAN.length+' cviků, 30 opakování každý · '+DB.settings.targetMinutes+' minut každý '+DB.settings.intervalDays+'. den'+(off?' · '+off+' volno':'')+'</p>';
+  var nStr=PLAN.filter(function(p){ return p.u!=="min"; }).length;
+  var h='<h1>Plán</h1><p class="sub">'+nStr+' cviků + běh na pásu · '+DB.settings.targetMinutes+' minut každý '+DB.settings.intervalDays+'. den'+(off?' · '+off+' volno':'')+'</p>';
   h+='<div class="card" style="margin-bottom:20px"><div style="font-size:15px;line-height:1.55;color:var(--label-2)">'+
-     'Počet opakování zůstává na 30. Posouvá se to, jak je rozdělíš — méně sérií je těžší. Až i to jde snadno, přidá se zátěž a série se vrátí zpátky nahoru.'+
+     'U posilování zůstává kolem 30 opakování. Posouvá se to, jak je rozdělíš — méně sérií je těžší. Až i to jde snadno, přijde těžší varianta nebo zátěž a série se vrátí zpátky nahoru. '+
+     'Plank se počítá v sekundách, běh v minutách.'+
      '</div><div style="font-size:15px;line-height:1.55;margin-top:12px">'+
      'O posun se stará odpověď po tréninku. Každý cvik si sbírá kredit a úroveň se zvedne, teprve když nasbírá dost — a čím výš jsi, tím víc ho potřebuje. '+
-     'Nikdy dřív než po '+CREDIT_MIN_SESSIONS+' trénincích na dané úrovni a nejvýš jeden cvik za trénink.</div></div>';
+     'Nikdy dřív než po '+CREDIT_MIN_SESSIONS+' trénincích na dané úrovni a nejvýš jeden cvik za trénink. Běh se posouvá zvlášť, svým tempem.</div></div>';
   if (cbOn()) h+='<div class="card cbcard">Běží <b>Comeback</b>: teď '+Math.round(cbPct()*100)+' % opakování, trénink '+
      (DB.comeback.step+1)+' z '+COMEBACK_STEPS.length+'. Níž vidíš úrovně Classicu, ke kterým se vracíš. Úrovně se během comebacku nemění.</div>';
   h+='<div class="list">';
@@ -1004,13 +1079,14 @@ function viewPlan(){
       '<svg class="chev" width="8" height="13" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="2"><path d="M1.5 1.5 6.5 6.5 1.5 11.5"/></svg></button>';
   });
   h+='</div>';
-  var totS=0, totR=0;
+  var totS=0, runM=0;
   PLAN.forEach(function(p,i){
-    if (p.n===FPU_NAME){ var f=fpuToday(); if (f){ totS+=5; totR+=f.ladder.reduce(function(t,q){ return t+q; },0); return; } }
-    var x=p.lv[lvl(i)]; totS+=x.s; totR+=x.s*x.r;
+    var x=p.lv[lvl(i)];
+    if (p.u==="min") runM+=5+runMin(x); else totS+=x.s;
   });
-  h+='<p style="font-size:13px;color:var(--label-3);margin:12px 4px 0;line-height:1.5">Dohromady '+totS+' sérií a '+totR+
-     ' opakování. Při minutě na sérii jsi na '+totS+' minutách — pokud ti to přerůstá '+DB.settings.targetMinutes+
+  var estM=Math.round(totS*1.3)+runM;
+  h+='<p style="font-size:13px;color:var(--label-3);margin:12px 4px 0;line-height:1.5">Posilování má dohromady '+totS+' sérií, to je i s pauzami zhruba '+Math.round(totS*1.3)+
+     ' minut. Běh i s rozchozením '+runM+' minut. Celkem kolem '+estM+' minut. Pokud ti to přerůstá '+DB.settings.targetMinutes+
      ', posuň se o úroveň výš u cviku s nejvíc sériemi. Nikdy neškrtej celý cvik.</p>';
   h+='<h2>Když to přestane jít</h2><div class="card"><div style="font-size:15px;line-height:1.55;color:var(--label-2)">'+
      'Tři tréninky po sobě, kdy nedáš cíl, shodí cvik samy o úroveň zpět. Nemusíš nic dělat.<br><br>'+
@@ -1025,9 +1101,9 @@ function sheetLevels(i){
   var rows=p.lv.map(function(x,j){
     var on=j===L;
     return '<button class="row" data-setlvl="'+i+'" data-j="'+j+'" style="'+(on?'background:var(--accent-soft)':'')+'">'+
-      '<div class="v" style="width:26px;text-align:left;'+(on?'color:var(--accent)':'')+'">'+(j+1)+'</div>'+
-      '<div class="g"><div class="t" style="'+(on?'color:var(--accent)':'')+'">'+esc(lvLabel(x))+'</div></div>'+
-      (on?'<div class="delta" style="color:var(--accent)">teď</div>':'')+'</button>';
+      '<div class="v" style="width:26px;text-align:left;'+(on?'color:var(--accent-ink)':'')+'">'+(j+1)+'</div>'+
+      '<div class="g"><div class="t" style="'+(on?'color:var(--accent-ink)':'')+'">'+esc(lvLabel(x))+'</div></div>'+
+      (on?'<div class="delta" style="color:var(--accent-ink)">teď</div>':'')+'</button>';
   }).join("");
   openSheet(
     '<h3>'+esc(p.n)+'</h3><p class="hint">'+esc(p.why)+'</p>'+
@@ -1059,7 +1135,7 @@ function viewHistory(){
   h+='<p class="sub">'+nPl(s.length,"trénink","tréninky","tréninků")+' celkem</p>';
   h+='<div class="hstats">'+
      '<div class="hstat"><b class="num">'+ys.length+'</b><span>'+pl(ys.length,"trénink","tréninky","tréninků")+' v roce '+yr+'</span></div>'+
-     '<div class="hstat"><b class="num">'+fmtDurBig(yMin)+'</b><span>v gymu v roce '+yr+'</span></div>'+
+     '<div class="hstat"><b class="num">'+fmtDurBig(yMin)+'</b><span>odcvičeno v roce '+yr+'</span></div>'+
      '</div>';
 
   /* součty po měsících */
@@ -1127,9 +1203,9 @@ function buildSession(){
       }
     }
     var x=p.lv[lvl(k)], r=cbR(x.r);
-    var lbl=lvLabel({s:x.s, r:r, w:x.w, t:x.t});
-    return { name:p.n, sets:[], target:x.s*r, plan:{s:x.s,r:r,w:x.w}, label:lbl,
-             hint:tag+lbl, draft:{ w:x.w, r:r } };
+    var lbl=lvLabel({s:x.s, r:r, w:x.w, t:x.t, u:x.u, wk:x.wk});
+    return { name:p.n, sets:[], target:x.s*r, plan:{s:x.s,r:r,w:x.w,wk:x.wk}, label:lbl, u:p.u||"",
+             hint:tag+(p.pre?p.pre+", pak ":"")+lbl, draft:{ w:x.w, r:r } };
   });
 }
 function repsIn(e){ var t=0; (e.sets||[]).forEach(function(x){ t+=Number(x.r)||0; }); return t; }
@@ -1203,7 +1279,7 @@ function celebrate(){
     var W=cv.clientWidth, H=cv.clientHeight;
     cv.width=W*dpr; cv.height=H*dpr; ctx.scale(dpr,dpr);
 
-    var COLORS=["#EBDCC4","#D6BF9C","#FFFFFF","#B89B74","#F5EEE3"];
+    var COLORS=["#CFAE7F","#8A6635","#E6D2B3","#B08A55","#2E9A4A"];
     var P=[], N=110;
     for (var i=0;i<N;i++){
       P.push({
@@ -1529,9 +1605,9 @@ function sheetFinish(auto){
   openSheet(
     head+
     '<div class="feel">'+
-      '<button class="fbtn" data-feel="easy"><b>Lehké</b><span>zvládl bych víc</span></button>'+
-      '<button class="fbtn" data-feel="mid"><b>Akorát</b><span>dřina, ale dal jsem to</span></button>'+
-      '<button class="fbtn" data-feel="hard"><b>Těžké</b><span>na hraně, nedal jsem vše</span></button>'+
+      '<button class="fbtn" data-feel="easy"><b>Lehké</b><span>zvládla bych víc</span></button>'+
+      '<button class="fbtn" data-feel="mid"><b>Akorát</b><span>dřina, ale dala jsem to</span></button>'+
+      '<button class="fbtn" data-feel="hard"><b>Těžké</b><span>na hraně, nedala jsem vše</span></button>'+
     '</div>'+
     '<button class="btn link" id="tog" style="margin-top:14px">Upravit datum a délku</button>'+
     '<div id="meta" class="hidden">'+
@@ -1551,7 +1627,7 @@ function sheetFinish(auto){
   );
 }
 function allReps(){
-  var t=0; ((DB.active&&DB.active.exercises)||[]).forEach(function(e){ t+=repsIn(e); });
+  var t=0; ((DB.active&&DB.active.exercises)||[]).forEach(function(e){ if (!unitOf(e.name)) t+=repsIn(e); });
   return t;
 }
 
@@ -1583,8 +1659,8 @@ function fullPlanSession(){
   });
 }
 
-/* ---------- automatické ukončení po 45 minutách ---------- */
-var AUTO_CLOSE_MIN = 45;
+/* ---------- automatické ukončení po 90 minutách ---------- */
+var AUTO_CLOSE_MIN = 90;
 function autoCloseCheck(){
   var A=DB.active;
   if (!A || A.manual) return false;
@@ -1597,7 +1673,7 @@ function autoCloseCheck(){
     DB.active=null; saveNow();
     DB.autoNote={ empty:true, date:day };
   } else {
-    /* délka = do poslední zapsané série, jinak strop 45 minut */
+    /* délka = do poslední zapsané série, jinak strop 90 minut */
     var mins = A.lastAt ? Math.round((A.lastAt-A.startedAt)/60000) : AUTO_CLOSE_MIN;
     mins = Math.max(1, Math.min(AUTO_CLOSE_MIN, mins));
     var ch=storeWorkout("mid", day, mins, session, { auto:true });
@@ -1768,15 +1844,17 @@ function sheetDay(k){
   }
 
   var totS=0, totR=0;
+  var runM=0;
   var rows=buildSession().map(function(e){
-    totS+=e.ladder ? e.ladder.length : e.plan.s; totR+=e.target;
+    if (e.u==="min") runM+=5+runMin(e.plan);
+    else { totS+=e.ladder ? e.ladder.length : e.plan.s; if (!e.u) totR+=e.target; }
     return '<div class="row"><div class="g"><div class="t">'+esc(e.name)+'</div>'+
            '<div class="s">'+esc(e.label)+'</div></div>'+
-           '<div class="v">'+e.target+'×</div></div>';
+           '<div class="v">'+amt(e.target, e.u)+'</div></div>';
   }).join("");
 
   openSheet('<h3>'+cap(fmtLong.format(pd(k)))+'</h3>'+
-    '<p class="hint">Co tě '+when+' čeká · '+(cbOn()?cbTag()+' · ':'')+totS+' sérií · '+totR+' opakování</p>'+
+    '<p class="hint">Co tě '+when+' čeká · '+(cbOn()?cbTag()+' · ':'')+totS+' sérií · '+totR+' opakování'+(runM?' · běh '+runM+' min':'')+'</p>'+
     '<div class="list">'+rows+'</div>'+
     (d===0 && !DB.active ? '<button class="btn" id="go" style="margin-top:16px">Začít trénink</button>' : '')+
     (d>=0 ? calBlock(k) : '')+
@@ -1896,6 +1974,10 @@ document.addEventListener("click", function(ev){
   if (DB.comeback===undefined) DB.comeback=null;
   if (!DB.cal || typeof DB.cal!=="object") DB.cal={};
   if (!DB.settings.calTime) DB.settings.calTime="17:00";
+  if (!DB.migA3){   /* Alexka: nový plán s během, delší trénink */
+    DB.settings.targetMinutes=60;
+    DB.migA3=true;
+  }
   if (!DB.mig3){
     if (DB.levels && DB.levels["Bradla"]!=null) DB.levels["Bradla"]=Math.max(0, DB.levels["Bradla"]-2);
     DB.mig3=true;

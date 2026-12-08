@@ -1,7 +1,7 @@
 /* Offline cache. Verzi zvyš, když nahraješ novou verzi appky. */
 const PREFIX = "trenink-alexka-";
-const CACHE = PREFIX + "v2";
-const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon-180.png?v=4", "./icon-192.png?v=4", "./icon-512.png?v=4"];
+const CACHE = PREFIX + "v3";
+const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon-180.png?v=5", "./icon-192.png?v=5", "./icon-512.png?v=5"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
