@@ -9,8 +9,8 @@
 <meta name="apple-mobile-web-app-title" content="Trénink">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="manifest" href="./manifest.webmanifest">
-<link rel="apple-touch-icon" href="./icon-180.png?v=3">
-<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=3">
+<link rel="apple-touch-icon" href="./icon-180.png?v=4">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=4">
 <title>Trénink</title>
 <style>
 :root{
@@ -21,8 +21,8 @@
   --label:#FFFFFF;
   --label-2:#98989F;
   --label-3:#5B5B60;
-  --accent:#FF9F0A;
-  --accent-soft:rgba(255,159,10,.16);
+  --accent:#EBDCC4;
+  --accent-soft:rgba(235,220,196,.16);
   --good:#30D158;
   --bad:#FF453A;
   --r:18px;
@@ -254,7 +254,7 @@ button.pill:active{background:var(--surface-2)}
 .cbline i.done{background:var(--accent)}
 .cbline i.now{background:var(--accent);opacity:.5}
 .cbline span{font-size:13px;color:var(--label-2);margin-left:6px;font-variant-numeric:tabular-nums}
-.cbcard{margin-bottom:14px;font-size:14px;line-height:1.5;color:var(--label-2);box-shadow:inset 0 0 0 1px rgba(255,159,10,.35)}
+.cbcard{margin-bottom:14px;font-size:14px;line-height:1.5;color:var(--label-2);box-shadow:inset 0 0 0 1px rgba(235,220,196,.35)}
 .cbcard b{color:var(--accent)}
 .dayoff{
   display:flex;align-items:center;justify-content:center;
@@ -447,7 +447,7 @@ function nPl(n, one, few, many){ return n+" "+pl(n, one, few, many); }
 
 /* Dny, kdy se necvičí (0 = neděle … 3 = středa). Trénink, který na ně
    vyjde, se automaticky posune na nejbližší další den. */
-function skipDays(){ return Array.isArray(DB.settings.skipDays) ? DB.settings.skipDays : [3]; }
+function skipDays(){ return Array.isArray(DB.settings.skipDays) ? DB.settings.skipDays : []; }
 function okDay(k){
   var guard=0;
   while (skipDays().indexOf(pd(k).getDay())>=0 && guard++<7) k=addDays(k,1);
@@ -533,53 +533,39 @@ function lastSetOf(name){
 }
 
 /* ============ plán a progrese ============ */
-function benchLadder(){
-  var o=[{s:4,r:8,w:50},{s:3,r:10,w:50},{s:3,r:10,w:50,t:"3 s spouštění"},{s:2,r:15,w:50}];
-  for (var w=52.5; w<=80.0001; w+=2.5){ o.push({s:4,r:8,w:Math.round(w*10)/10}); o.push({s:3,r:10,w:Math.round(w*10)/10}); }
+/* Plán pro Alexku: celotělový trénink v posilovně pro začátek.
+   Žebřík se zátěží: na každé váze nejdřív 3×10, pak 2×15 (méně sérií = těžší),
+   teprve potom další váha. Na první váze je navíc krok s pomalým spouštěním. */
+function wLadder(from, to, step){
+  var o=[], first=true;
+  for (var w=from; w<=to+0.0001; w+=step){
+    var x=Math.round(w*10)/10;
+    o.push({s:3,r:10,w:x});
+    if (first){ o.push({s:3,r:10,w:x,t:"3 s spouštění"}); first=false; }
+    o.push({s:2,r:15,w:x});
+  }
   return o;
 }
 var PLAN=[
- { n:"Kliky", why:"Zátěž tu přidat nejde, takže těžší to dělá páka, tempo a nakonec užší a jednostranný úchop.", lv:[
-   {s:3,r:10,w:0},{s:2,r:15,w:0},
-   {s:3,r:10,w:0,t:"nohy na židli"},{s:2,r:15,w:0,t:"nohy na židli"},
-   {s:3,r:10,w:0,t:"nohy na židli, 3 s dolů"},{s:2,r:15,w:0,t:"nohy na židli, 3 s dolů"},
-   {s:3,r:10,w:0,t:"úzké (diamant)"},{s:2,r:15,w:0,t:"úzké (diamant)"},
-   {s:3,r:10,w:0,t:"úzké, nohy na židli"},{s:2,r:15,w:0,t:"úzké, nohy na židli"},
-   {s:3,r:10,w:0,t:"lukostřelec, střídavě strany"},{s:2,r:15,w:0,t:"lukostřelec, střídavě strany"},
-   {s:3,r:10,w:0,t:"lukostřelec, nohy na židli"}]},
- { n:"Bench press", why:"Nejdřív méně sérií, pak pomalejší spouštění, teprve pak kotouče.", lv:benchLadder() },
- { n:"Shyby", why:"Začni na více kratších sériích. Jednoručka sevřená mezi chodidly přijde, až dáš 2×15.", lv:[
-   {s:5,r:6,w:0},{s:4,r:8,w:0},{s:3,r:10,w:0},{s:2,r:15,w:0},
-   {s:5,r:6,w:5,t:"jednoručka mezi chodidly"},{s:4,r:8,w:5,t:"jednoručka mezi chodidly"},{s:3,r:10,w:5,t:"jednoručka mezi chodidly"},
-   {s:5,r:6,w:10,t:"jednoručka mezi chodidly"},{s:4,r:8,w:10,t:"jednoručka mezi chodidly"},{s:3,r:10,w:10,t:"jednoručka mezi chodidly"},
-   {s:5,r:6,w:15,t:"jednoručka mezi chodidly"},{s:4,r:8,w:15,t:"jednoručka mezi chodidly"},{s:3,r:10,w:15,t:"jednoručka mezi chodidly"}]},
- { n:"Bradla", why:"Po 2×15 přidáváš jednoručku sevřenou mezi chodidly, po 5 kg až do 20.", lv:[
-   {s:3,r:10,w:0},{s:2,r:15,w:0},
-   {s:4,r:8,w:5,t:"jednoručka mezi chodidly"},{s:3,r:10,w:5,t:"jednoručka mezi chodidly"},
-   {s:4,r:8,w:10,t:"jednoručka mezi chodidly"},{s:3,r:10,w:10,t:"jednoručka mezi chodidly"},
-   {s:4,r:8,w:15,t:"jednoručka mezi chodidly"},{s:3,r:10,w:15,t:"jednoručka mezi chodidly"},
-   {s:4,r:8,w:20,t:"jednoručka mezi chodidly"},{s:3,r:10,w:20,t:"jednoručka mezi chodidly"}]},
- { n:"Sed-leh", why:"Břicho neroste z vyššího počtu opakování, ale ze zátěže. Nad 30 opakování nechoď.", lv:[
-   {s:3,r:10,w:0},{s:2,r:15,w:0},
-   {s:2,r:15,w:5,t:"jednoručka na hrudi"},{s:2,r:15,w:10,t:"jednoručka na hrudi"},
-   {s:2,r:15,w:10,t:"nohy výš / šikmá lavice"},{s:2,r:15,w:15,t:"jednoručka na hrudi"},
-   {s:2,r:15,w:15,t:"nohy výš / šikmá lavice"},{s:2,r:15,w:20,t:"jednoručka na hrudi"}]},
- { n:"Zdvihy nohou na hrazdě", why:"Tady progresuje páka, ne váha.", lv:[
-   {s:3,r:10,w:0,t:"pokrčená kolena"},{s:3,r:10,w:0,t:"natažené nohy"},{s:2,r:15,w:0,t:"natažené nohy"},
-   {s:3,r:10,w:0,t:"špičky k hrazdě"},{s:2,r:15,w:0,t:"špičky k hrazdě"},
-   {s:3,r:10,w:0,t:"jednoručka 2 kg mezi chodidly"},{s:3,r:10,w:0,t:"jednoručka 4 kg mezi chodidly"},
-   {s:2,r:15,w:0,t:"jednoručka 4 kg mezi chodidly"}]},
- { n:"Biceps zdvihy", why:"Malý sval, malé skoky. Mezi kroky vlož pomalé spouštění.", lv:[
-   {s:3,r:10,w:10},{s:2,r:15,w:10},{s:3,r:10,w:10,t:"3 s spouštění"},
-   {s:3,r:10,w:12},{s:2,r:15,w:12},{s:3,r:10,w:14},{s:2,r:15,w:14},
-   {s:3,r:10,w:16},{s:2,r:15,w:16},{s:3,r:10,w:18},{s:3,r:10,w:20}]},
- { n:"Dřepy s kettlebellem", why:"Máš jen 12 kg, takže zátěž se nemění. Těžší to dělá tempo, výdrž dole a nakonec jedna noha — ta ti zátěž zdvojnásobí bez nákupu čehokoli.", lv:[
-   {s:3,r:10,w:12},{s:2,r:15,w:12},
-   {s:3,r:10,w:12,t:"2 s výdrž dole"},{s:2,r:15,w:12,t:"2 s výdrž dole"},
-   {s:3,r:10,w:12,t:"3 s spouštění"},{s:2,r:15,w:12,t:"3 s spouštění"},
-   {s:3,r:10,w:12,t:"výpad vzad, na každou nohu"},{s:2,r:15,w:12,t:"výpad vzad, na každou nohu"},
-   {s:3,r:10,w:12,t:"bulharský výpad, na každou nohu"},{s:2,r:15,w:12,t:"bulharský výpad, na každou nohu"},
-   {s:3,r:10,w:12,t:"jednonohý dřep na židli, na každou nohu"}]}
+ { n:"Dřep s jednoručkou", why:"Jednoručku drž svisle u hrudi, kolena jdou ve směru špiček. Jdi tak hluboko, jak udržíš rovná záda a paty na zemi. Jednoručky přidávají po 2 kg.", lv:wLadder(8, 20, 2) },
+ { n:"Stahování kladky k hrudi", why:"Tyč stahuj k hornímu okraji hrudníku, lokty míří dolů a lopatky stáhni k sobě. Nezakláněj se, aby to netáhla záda.", lv:wLadder(20, 40, 5) },
+ { n:"Hip thrust s osou", why:"Lopatky opřené o lavici, osa přes boky s podložkou. Nahoře na vteřinu zatni hýždě a nepřeprohýbej bedra. Začíná se s prázdnou osou, pak po 5 kg.", lv:wLadder(20, 50, 5) },
+ { n:"Kliky", why:"Váha se tu nepřidává, těžší to dělá nižší opora. Tělo drž rovně jako prkno od hlavy po paty.", lv:[
+   {s:3,r:10,w:0,t:"ruce na lavici"},{s:2,r:15,w:0,t:"ruce na lavici"},
+   {s:3,r:10,w:0,t:"ruce na lavici, 3 s dolů"},
+   {s:3,r:10,w:0,t:"ruce na nízké opoře (step)"},{s:2,r:15,w:0,t:"ruce na nízké opoře (step)"},
+   {s:4,r:8,w:0,t:"klasické na zemi"},{s:3,r:10,w:0,t:"klasické na zemi"},{s:2,r:15,w:0,t:"klasické na zemi"},
+   {s:3,r:10,w:0,t:"klasické, 3 s dolů"},
+   {s:3,r:10,w:0,t:"nohy na lavici"},{s:2,r:15,w:0,t:"nohy na lavici"}]},
+ { n:"Rumunský mrtvý tah s osou", why:"Kolena jen lehce pokrčená, osa klouže po stehnech a zadek jde dozadu. Záda celou dobu rovná. Ucítíš to v zadní straně stehen.", lv:wLadder(20, 40, 5) },
+ { n:"Přítahy na kladce vsedě", why:"Hrudník nahoru, madlo přitáhni k břichu a lopatky stáhni dozadu. Trup se nekýve.", lv:wLadder(20, 40, 5) },
+ { n:"Tlaky jednoruček nad hlavu", why:"Vsedě s opřenými zády. Váha je na jednu ruku, jednoručky přidávají po 2 kg.", lv:wLadder(4, 10, 2) },
+ { n:"Mrtvý brouk", why:"Bedra celou dobu přitisknutá k zemi, střídej strany. Počítá se každé natažení. Těžší to dělá páka, jednoručka přijde až na konci.", lv:[
+   {s:3,r:10,w:0,t:"pokrčené nohy"},{s:2,r:15,w:0,t:"pokrčené nohy"},
+   {s:3,r:10,w:0,t:"natažená noha"},{s:2,r:15,w:0,t:"natažená noha"},
+   {s:3,r:10,w:0,t:"natažená noha, 3 s pomalu"},
+   {s:3,r:10,w:2,t:"jednoručka nad hrudí"},{s:2,r:15,w:2,t:"jednoručka nad hrudí"},
+   {s:3,r:10,w:4,t:"jednoručka nad hrudí"},{s:2,r:15,w:4,t:"jednoručka nad hrudí"}]}
 ];
 /* Fighter Pull-Up Program (Pavel Tsatsouline, podle kb5.cz).
    5 sérií, klesající žebřík. Každý další tréninkový den se odspodu "dorovnává"
@@ -854,8 +840,8 @@ function progressExplainer(){
   h+='<div class="card xcard">'+
     item('Žebřík úrovní',
       'Každý cvik má žebřík. Opakování drží kolem 30 a těžší to dělá tohle pořadí: méně sérií, pomalejší tempo, horší páka a až nakonec váha. '+
-      'Váhu přidávám jen tam, kde ji máš: kotouče na benchi, jednoručky do 20 kg na biceps, sed-lehy, zdvihy nohou a bradla, u shybů jednoručku mezi chodidly. '+
-      'Kliky jsou jen s vlastní vahou, kettlebell zůstává na 12 kg.')+
+      'Váhu přidávám po malých skocích: jednoručky po 2 kg, osa a kladky po 5 kg. '+
+      'Kliky jsou jen s vlastní vahou a těžší je dělá nižší opora. Mrtvý brouk dostane jednoručku až na konci žebříku.')+
     item('Kredit po tréninku',
       'Po každém tréninku si každý cvik připíše body podle tvé odpovědi:'+
       '<table class="xtab"><tr><td>Splněný cíl, <b>Lehké</b></td><td>+3</td></tr>'+
@@ -865,25 +851,19 @@ function progressExplainer(){
       '<tr><td>Méně než 80 % cíle</td><td>−2</td></tr></table>')+
     item('Kdy jde cvik nahoru',
       'Musí platit všechno najednou: kredit dosáhl prahu (18 bodů na první úrovni, na každé další o 6 víc), '+
-      'na úrovni jsi odcvičil aspoň '+CREDIT_MIN_SESSIONS+' tréninků a od poslední změny uběhly aspoň '+CHANGE_COOLDOWN+' tréninky. '+
+      'na úrovni jsi odcvičila aspoň '+CREDIT_MIN_SESSIONS+' tréninků a od poslední změny uběhly aspoň '+CHANGE_COOLDOWN+' tréninky. '+
       'Za jeden trénink se posune nejvýš jeden cvik. Když je připraveno víc cviků, jde ten s největší rezervou. Po posunu se kredit vynuluje.')+
     item('Kdy jde cvik dolů',
       'Když kredit spadne na −'+Math.abs(CREDIT_DOWN_AT)+', což jsou zhruba tři slabé tréninky po sobě, cvik se vrátí o úroveň níž. '+
-      'Kredit se pak nastaví na polovinu prahu, aby ses k původní úrovni vrátil rychleji.')+
+      'Kredit se pak nastaví na polovinu prahu, aby ses k původní úrovni vrátila rychleji.')+
     item('Jak rychle to jde',
       'Když odpovídáš „Akorát“ a plníš cíle, první posun přijde zhruba u 9. tréninku. Pak se každý cvik posune asi 7–8× za rok, '+
       'tedy v průměru jednou za 6–7 týdnů. Na začátku žebříku častěji, výš méně často, protože práh roste. '+
       'Samé „Lehké“ to zrychlí jen mírně, samé „Těžké“ zpomalí zhruba na 5 posunů za rok.')+
-    item('Výjimka: shyby',
-      (DB.fpu && DB.fpu.max
-        ? 'Shyby jedou program Fighter Pull-Up: pět sérií v klesajícím žebříku. Každý trénink se odspodu přidá jedno opakování '+
-          'a po pěti trénincích se celý žebřík zvedne o jedno. Tvoje odpověď po tréninku na něj nemá vliv.'
-        : 'Shyby teď jedou běžný žebřík podle kreditu. V Plánu si můžeš zapnout program Fighter Pull-Up: zadáš maximum '+
-          'a appka pak vede pět sérií v klesajícím žebříku, který se sám zvedá.'))+
     item('Comeback po nemoci',
       'Na hlavní stránce přepneš z Classic na Comeback. Cviky, série i váhy zůstanou, jen opakování v sérii spadnou na 50 % '+
       'a každý trénink se zvednou o 10 %. Po pátém tréninku (90 %) se appka sama vrátí na Classic. Odpověď „Těžké“ krok zopakuje. '+
-      'Kredit, úrovně ani program shybů se během comebacku neposouvají.')+
+      'Kredit ani úrovně se během comebacku neposouvají.')+
     item('Automatika a rychlý zápis',
       'Trénink, který neuložíš do '+AUTO_CLOSE_MIN+' minut, se uloží sám jako „Akorát“. Rychlý zápis přes „Nahrát manuálně“ '+
       'uloží celý plán jako odcvičený, taky jako „Akorát“. Oba se tedy počítají do posunu stejně jako běžný trénink.')+
@@ -957,11 +937,11 @@ function viewStats(){
       '<div style="font-size:13px;color:var(--label-2);margin:-4px 0 12px">průměr posledních '+nPl(N,"tréninku","tréninků","tréninků")+' oproti prvním '+N+' v grafu</div>'+
       '<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Odtrénovaný objem v posledních '+vs.length+' trénincích">'+
       '<defs><linearGradient id="vg" x1="0" y1="0" x2="0" y2="1">'+
-      '<stop offset="0" stop-color="#0A84FF" stop-opacity=".3"/><stop offset="1" stop-color="#0A84FF" stop-opacity="0"/></linearGradient></defs>'+
+      '<stop offset="0" stop-color="#EBDCC4" stop-opacity=".3"/><stop offset="1" stop-color="#EBDCC4" stop-opacity="0"/></linearGradient></defs>'+
       '<path d="'+vl+' L'+vp[vp.length-1].x+','+(H-PB)+' L'+vp[0].x+','+(H-PB)+' Z" fill="url(#vg)"/>'+
-      '<path d="'+vl+'" fill="none" stroke="#0A84FF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>'+
-      '<circle cx="'+vp[vp.length-1].x.toFixed(1)+'" cy="'+vp[vp.length-1].y.toFixed(1)+'" r="4" fill="#0A84FF"/>'+
-      '</svg><div class="legend"><span><i style="background:#0A84FF"></i>odtrénovaný objem (kg × opakování)</span></div></div>';
+      '<path d="'+vl+'" fill="none" stroke="#EBDCC4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>'+
+      '<circle cx="'+vp[vp.length-1].x.toFixed(1)+'" cy="'+vp[vp.length-1].y.toFixed(1)+'" r="4" fill="#EBDCC4"/>'+
+      '</svg><div class="legend"><span><i style="background:#EBDCC4"></i>odtrénovaný objem (kg × opakování)</span></div></div>';
   }
 
   /* per exercise */
@@ -985,7 +965,9 @@ function viewStats(){
 }
 
 function viewPlan(){
-  var h='<h1>Plán</h1><p class="sub">8 cviků, 30 opakování každý · '+DB.settings.targetMinutes+' minut každý '+DB.settings.intervalDays+'. den · ve středu volno</p>';
+  var OFF=["v neděli","v pondělí","v úterý","ve středu","ve čtvrtek","v pátek","v sobotu"];
+  var off=skipDays().map(function(d){ return OFF[d]; }).join(" a ");
+  var h='<h1>Plán</h1><p class="sub">'+PLAN.length+' cviků, 30 opakování každý · '+DB.settings.targetMinutes+' minut každý '+DB.settings.intervalDays+'. den'+(off?' · '+off+' volno':'')+'</p>';
   h+='<div class="card" style="margin-bottom:20px"><div style="font-size:15px;line-height:1.55;color:var(--label-2)">'+
      'Počet opakování zůstává na 30. Posouvá se to, jak je rozdělíš — méně sérií je těžší. Až i to jde snadno, přidá se zátěž a série se vrátí zpátky nahoru.'+
      '</div><div style="font-size:15px;line-height:1.55;margin-top:12px">'+
@@ -1032,7 +1014,7 @@ function viewPlan(){
      ', posuň se o úroveň výš u cviku s nejvíc sériemi. Nikdy neškrtej celý cvik.</p>';
   h+='<h2>Když to přestane jít</h2><div class="card"><div style="font-size:15px;line-height:1.55;color:var(--label-2)">'+
      'Tři tréninky po sobě, kdy nedáš cíl, shodí cvik samy o úroveň zpět. Nemusíš nic dělat.<br><br>'+
-     'Každý dvanáctý trénink si ale ulehči sám: stejné cviky, jen 20 opakování místo 30, a na konci odpověz „akorát“. Únava se sčítá pomaleji, než si všimneš.<br><br>'+
+     'Každý dvanáctý trénink si ale ulehči sama: stejné cviky, jen 20 opakování místo 30, a na konci odpověz „akorát“. Únava se sčítá pomaleji, než si všimneš.<br><br>'+
      'Úroveň si můžeš kdykoli přepnout ručně — automatika pak počítá dál od ní.'+
      '</div></div>';
   return h;
@@ -1221,7 +1203,7 @@ function celebrate(){
     var W=cv.clientWidth, H=cv.clientHeight;
     cv.width=W*dpr; cv.height=H*dpr; ctx.scale(dpr,dpr);
 
-    var COLORS=["#FF9F0A","#FFD60A","#30D158","#FFFFFF","#64D2FF"];
+    var COLORS=["#EBDCC4","#D6BF9C","#FFFFFF","#B89B74","#F5EEE3"];
     var P=[], N=110;
     for (var i=0;i<N;i++){
       P.push({
